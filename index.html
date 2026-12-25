@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>LearnwithAakashVerma — CBSE Class X &amp; XII Maths Test Portal</title>
-  <meta name="description" content="Free online mock test portal for CBSE Class X and Class XII Mathematics by LearnwithAakashVerma. Instant score card, worked solutions, timer, and WhatsApp sharing." />
+  <title>LearnwithAakashVerma — CBSE Class X &amp; XII Maths Hub</title>
+  <meta name="description" content="Free CBSE Class X &amp; Class XII Mathematics portal by LearnwithAakashVerma: Online Mock Tests, PDF Notes, Worksheets, and YouTube Video Lectures." />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
@@ -30,6 +30,9 @@
       --blue: #1d4ed8;
       --blue-soft: #eff6ff;
       --blue-border: #bfdbfe;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
       --radius: 14px;
       --radius-sm: 10px;
       --shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
@@ -56,15 +59,15 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
       background: #ffffff;
-      border-bottom: 2px solid var(--crimson);
+      border-bottom: 1px solid var(--border);
       box-shadow: 0 1px 6px rgba(0,0,0,0.04);
     }
     .topbar-inner {
-      max-width: 820px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 10px 14px;
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -76,6 +79,7 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      cursor: pointer;
     }
     .brand-logo {
       width: 38px;
@@ -117,8 +121,8 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.73rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
       padding: 5px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -167,11 +171,103 @@
       background: var(--crimson-soft);
     }
 
+    /* Primary Section Navigation Switch Bar (Top) */
+    .main-nav {
+      background: #fff;
+      border-bottom: 2px solid var(--crimson);
+    }
+    .main-nav-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 6px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { background: #f1f5f9; color: var(--ink); }
+    .nav-btn.active {
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.22);
+    }
+    .nav-btn .nav-count {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--ink-muted);
+    }
+    .nav-btn.active .nav-count {
+      background: rgba(255,255,255,0.24);
+      color: #fff;
+    }
+    @media (max-width: 440px) {
+      .nav-btn { font-size: 0.8rem; padding: 8px 4px; gap: 4px; }
+      .nav-btn .nav-count { display: none; }
+    }
+
+    /* Sticky Bottom Mobile Navigation Bar */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 65;
+      background: #ffffff;
+      border-top: 1px solid var(--border-strong);
+      box-shadow: 0 -2px 12px rgba(17, 24, 39, 0.08);
+      padding: 4px 6px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    @media (max-width: 720px) {
+      .bottom-nav { display: grid; }
+      .container { padding-bottom: 84px !important; }
+      .btn-header.teacher-top { display: none; }
+    }
+    .bottom-nav.hidden-in-quiz { display: none !important; }
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-subtle);
+      border-radius: 10px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 0.71rem;
+      font-weight: 700;
+    }
+    .bnav-btn .ico { font-size: 1.15rem; line-height: 1.1; }
+    .bnav-btn.active {
+      color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+
     /* Layout Container */
     .container {
-      max-width: 820px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 16px 14px 40px;
+      padding: 16px 14px 44px;
     }
 
     .card {
@@ -184,7 +280,7 @@
     }
     .card-title {
       margin: 0 0 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -193,7 +289,38 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
+
+    /* Quick Cross-Switch Banner */
+    .switch-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 480px) {
+      .switch-strip { grid-template-columns: 1fr; }
+    }
+    .switch-card {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .switch-card:hover {
+      border-color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+    .switch-card strong { display: block; font-size: 0.9rem; color: var(--ink); }
+    .switch-card small { font-size: 0.76rem; color: var(--ink-muted); }
+    .switch-card .arrow { color: var(--crimson); font-weight: 800; font-size: 1.1rem; }
 
     /* Class Segmented Tabs */
     .class-tabs {
@@ -211,7 +338,7 @@
       color: var(--ink-muted);
       font-weight: 700;
       font-size: 0.95rem;
-      padding: 12px 10px;
+      padding: 11px 10px;
       border-radius: 9px;
       display: flex;
       flex-direction: column;
@@ -231,7 +358,7 @@
     }
     .class-tab.active span.sub { color: var(--ink-muted); }
 
-    /* Topic Pills */
+    /* Topic & Type Filter Pills */
     .pill-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -241,9 +368,9 @@
       border: 1px solid var(--border-strong);
       background: #fff;
       color: var(--ink);
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -252,7 +379,7 @@
     .topic-pill .count {
       background: #f1f5f9;
       color: var(--ink-muted);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       padding: 1px 7px;
       border-radius: 999px;
       font-weight: 700;
@@ -302,6 +429,150 @@
       font-size: 0.81rem;
       color: var(--ink-muted);
       line-height: 1.4;
+    }
+
+    /* Resource & Video Grids */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 620px) {
+      .res-grid { grid-template-columns: 1fr; }
+    }
+    .res-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .res-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .res-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .type-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+    .type-badge.pdf {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border-color: var(--crimson-border);
+    }
+    .type-badge.worksheet {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border-color: var(--purple-border);
+    }
+    .type-badge.video {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue-border);
+    }
+    .chap-badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .res-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+      flex: 1;
+    }
+    .res-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .vid-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #111827;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .vid-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .vid-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.28);
+    }
+    .vid-play-circle {
+      width: 54px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(185, 28, 28, 0.95);
+      color: #fff;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+    .vid-placeholder-thumb {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      color: #f8fafc;
+      background: linear-gradient(135deg, #1f2937, #991b1b);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      background: #fff;
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      color: var(--ink-muted);
+    }
+    .empty-state h3 { margin: 8px 0 6px; color: var(--ink); font-size: 1.02rem; }
+    .empty-state p { margin: 0 auto 14px; max-width: 460px; font-size: 0.88rem; }
+
+    /* Search & Filter Toolbar */
+    .toolbar-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     /* Inputs & Controls */
@@ -355,38 +626,60 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       border: 1px solid transparent;
       border-radius: 11px;
       font-weight: 700;
-      padding: 12px 18px;
-      font-size: 0.96rem;
+      padding: 11px 16px;
+      font-size: 0.94rem;
+      text-decoration: none;
       transition: background 0.15s, transform 0.08s;
     }
     .btn:active { transform: scale(0.985); }
-    .btn-primary {
-      background: var(--crimson);
-      color: #fff;
-    }
+    .btn-primary { background: var(--crimson); color: #fff; }
     .btn-primary:hover { background: var(--crimson-dark); }
-    .btn-secondary {
-      background: #fff;
-      border-color: var(--border-strong);
-      color: var(--ink);
-    }
+    .btn-secondary { background: #fff; border-color: var(--border-strong); color: var(--ink); }
     .btn-secondary:hover { background: #f1f5f9; }
-    .btn-success {
-      background: var(--green);
-      color: #fff;
-    }
+    .btn-success { background: var(--green); color: #fff; }
     .btn-success:hover { background: #166534; }
+    .btn-outline-red {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+      color: var(--crimson);
+    }
+    .btn-outline-red:hover { background: #fee2e2; }
     .btn-block { width: 100%; }
-    .btn-sm { padding: 8px 12px; font-size: 0.84rem; border-radius: 9px; }
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 9px; }
+
+    /* Sub-tabs inside Teacher Modal */
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #eef2f6;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 9px 10px;
+      border-radius: 8px;
+    }
+    .modal-tab.active {
+      background: #fff;
+      color: var(--crimson);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
 
     /* Quiz Header Strip */
     .quiz-hud {
       position: sticky;
-      top: 60px;
+      top: 104px;
       z-index: 40;
       background: #fff;
       border: 1px solid var(--border);
@@ -400,23 +693,9 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .hud-meta {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .hud-meta small {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--ink-subtle);
-      font-weight: 600;
-    }
-    .hud-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .hud-meta { font-size: 0.84rem; font-weight: 700; color: var(--ink); }
+    .hud-meta small { display: block; font-size: 0.72rem; color: var(--ink-subtle); font-weight: 600; }
+    .hud-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .hud-badge {
       padding: 5px 10px;
       border-radius: 8px;
@@ -427,74 +706,19 @@
       border: 1px solid var(--border);
       font-variant-numeric: tabular-nums;
     }
-    .hud-badge.timer-warn {
-      background: var(--crimson-soft);
-      border-color: var(--crimson-border);
-      color: var(--crimson);
-    }
-    .hud-badge.switch-warn {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: var(--amber);
-    }
+    .hud-badge.timer-warn { background: var(--crimson-soft); border-color: var(--crimson-border); color: var(--crimson); }
+    .hud-badge.switch-warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
 
-    /* Progress bar */
-    .progress-track {
-      width: 100%;
-      height: 5px;
-      background: #e5e7eb;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--crimson);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
+    .progress-track { width: 100%; height: 5px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; background: var(--crimson); width: 0%; transition: width 0.25s ease; }
 
     /* Question Card */
-    .q-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .q-num {
-      background: var(--ink);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .q-topic-tag {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--crimson);
-      background: var(--crimson-soft);
-      border: 1px solid var(--crimson-border);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .q-text {
-      font-size: 1.07rem;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.62;
-      margin-bottom: 16px;
-      overflow-x: auto;
-    }
+    .q-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .q-num { background: var(--ink); color: #fff; font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .q-topic-tag { font-size: 0.76rem; font-weight: 700; color: var(--crimson); background: var(--crimson-soft); border: 1px solid var(--crimson-border); padding: 3px 9px; border-radius: 999px; }
+    .q-text { font-size: 1.07rem; font-weight: 600; color: var(--ink); line-height: 1.62; margin-bottom: 16px; overflow-x: auto; }
 
-    /* Options */
-    .opt-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .opt-list { display: flex; flex-direction: column; gap: 10px; }
     .opt-btn {
       width: 100%;
       display: flex;
@@ -511,52 +735,17 @@
     }
     .opt-btn:hover { border-color: #94a3b8; }
     .opt-key {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: #f1f5f9;
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 0.88rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
+      width: 28px; height: 28px; border-radius: 8px; background: #f1f5f9; color: var(--ink);
+      font-weight: 800; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
     }
-    .opt-val {
-      flex: 1;
-      font-size: 0.98rem;
-      font-weight: 500;
-      line-height: 1.48;
-      padding-top: 2px;
-    }
-    .opt-btn.selected {
-      border-color: var(--crimson);
-      background: var(--crimson-soft);
-    }
-    .opt-btn.selected .opt-key {
-      background: var(--crimson);
-      color: #fff;
-    }
-    .opt-btn.correct {
-      border-color: var(--green);
-      background: var(--green-soft);
-    }
-    .opt-btn.correct .opt-key {
-      background: var(--green);
-      color: #fff;
-    }
-    .opt-btn.wrong {
-      border-color: var(--crimson);
-      background: var(--crimson-soft);
-    }
-    .opt-btn.wrong .opt-key {
-      background: var(--crimson);
-      color: #fff;
-    }
+    .opt-val { flex: 1; font-size: 0.98rem; font-weight: 500; line-height: 1.48; padding-top: 2px; }
+    .opt-btn.selected { border-color: var(--crimson); background: var(--crimson-soft); }
+    .opt-btn.selected .opt-key { background: var(--crimson); color: #fff; }
+    .opt-btn.correct { border-color: var(--green); background: var(--green-soft); }
+    .opt-btn.correct .opt-key { background: var(--green); color: #fff; }
+    .opt-btn.wrong { border-color: var(--crimson); background: var(--crimson-soft); }
+    .opt-btn.wrong .opt-key { background: var(--crimson); color: #fff; }
 
-    /* Explanation Box */
     .exp-box {
       margin-top: 14px;
       padding: 13px 14px;
@@ -568,199 +757,54 @@
       line-height: 1.55;
       overflow-x: auto;
     }
-    .exp-box.wrong-exp {
-      border-color: var(--crimson-border);
-      background: var(--crimson-soft);
-      color: #7f1d1d;
-    }
+    .exp-box.wrong-exp { border-color: var(--crimson-border); background: var(--crimson-soft); color: #7f1d1d; }
     .exp-box strong { display: block; margin-bottom: 4px; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.03em; }
 
-    /* Quiz Navigation Footer */
-    .q-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 16px;
-      flex-wrap: wrap;
-    }
-    .q-controls-left, .q-controls-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .q-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .q-controls-left, .q-controls-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* Palette Grid */
-    .palette-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
-      gap: 7px;
-    }
-    .pal-btn {
-      height: 38px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      font-weight: 700;
-      font-size: 0.86rem;
-      color: var(--ink);
-    }
-    .pal-btn.answered {
-      background: var(--green-soft);
-      border-color: var(--green);
-      color: var(--green);
-    }
-    .pal-btn.marked {
-      background: var(--amber-soft);
-      border-color: var(--amber);
-      color: var(--amber);
-    }
-    .pal-btn.current {
-      outline: 2px solid var(--crimson);
-      outline-offset: 1px;
-      font-weight: 900;
-    }
-    .legend {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.75rem;
-      color: var(--ink-muted);
-      margin-top: 10px;
-    }
+    .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 7px; }
+    .pal-btn { height: 38px; border-radius: 8px; border: 1px solid var(--border-strong); background: #fff; font-weight: 700; font-size: 0.86rem; color: var(--ink); }
+    .pal-btn.answered { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .pal-btn.marked { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+    .pal-btn.current { outline: 2px solid var(--crimson); outline-offset: 1px; font-weight: 900; }
+    .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.75rem; color: var(--ink-muted); margin-top: 10px; }
     .legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .legend i {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      display: inline-block;
-      border: 1px solid var(--border-strong);
-    }
+    .legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; border: 1px solid var(--border-strong); }
 
     /* Result / Score Card */
-    .score-hero {
-      text-align: center;
-      padding: 20px 14px;
-      border: 2px solid var(--crimson);
-      background: #fff;
-      border-radius: var(--radius);
-      margin-bottom: 14px;
-    }
-    .score-hero .brand-print {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--crimson);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 4px;
-    }
-    .score-big {
-      font-size: 2.7rem;
-      font-weight: 900;
-      color: var(--ink);
-      line-height: 1.08;
-      margin: 6px 0;
-    }
-    .score-sub {
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 16px;
-    }
-    @media (max-width: 440px) {
-      .stat-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .stat-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-    .stat-box .num {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .stat-box .lbl {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--ink-subtle);
-      text-transform: uppercase;
-    }
+    .score-hero { text-align: center; padding: 20px 14px; border: 2px solid var(--crimson); background: #fff; border-radius: var(--radius); margin-bottom: 14px; }
+    .score-hero .brand-print { font-size: 0.82rem; font-weight: 800; color: var(--crimson); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .score-big { font-size: 2.7rem; font-weight: 900; color: var(--ink); line-height: 1.08; margin: 6px 0; }
+    .score-sub { font-size: 0.92rem; color: var(--ink-muted); font-weight: 600; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+    @media (max-width: 440px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px; text-align: center; }
+    .stat-box .num { font-size: 1.2rem; font-weight: 800; color: var(--ink); }
+    .stat-box .lbl { font-size: 0.72rem; font-weight: 700; color: var(--ink-subtle); text-transform: uppercase; }
     .stat-box.green .num { color: var(--green); }
     .stat-box.red .num { color: var(--crimson); }
 
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 480px) {
-      .action-row { grid-template-columns: 1fr; }
-    }
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 480px) { .action-row { grid-template-columns: 1fr; } }
 
-    /* Review Item */
-    .review-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
-      margin-bottom: 10px;
-      background: #fff;
-      page-break-inside: avoid;
-    }
+    .review-item { border: 1px solid var(--border); border-radius: 12px; padding: 13px; margin-bottom: 10px; background: #fff; page-break-inside: avoid; }
     .review-item.r-correct { border-left: 4px solid var(--green); }
     .review-item.r-wrong { border-left: 4px solid var(--crimson); }
     .review-item.r-skip { border-left: 4px solid #9ca3af; }
-    .review-meta {
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-top: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .review-exp {
-      margin-top: 8px;
-      padding: 9px 11px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      overflow-x: auto;
-    }
+    .review-meta { font-size: 0.8rem; font-weight: 700; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .review-exp { margin-top: 8px; padding: 9px 11px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem; color: var(--ink-muted); overflow-x: auto; }
 
-    /* History List */
-    .hist-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.86rem;
-    }
+    .hist-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
     .hist-item:last-child { border-bottom: none; }
-    .hist-score {
-      font-weight: 800;
-      color: var(--crimson);
-      white-space: nowrap;
-    }
+    .hist-score { font-weight: 800; color: var(--crimson); white-space: nowrap; }
 
-    /* Modal / Drawer */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(17, 24, 39, 0.55);
+      z-index: 120;
+      background: rgba(17, 24, 39, 0.58);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -772,16 +816,14 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       max-height: 92vh;
       overflow-y: auto;
       border-radius: 18px 18px 0 0;
       padding: 18px 16px 24px;
-      box-shadow: 0 -6px 30px rgba(0,0,0,0.18);
+      box-shadow: 0 -6px 30px rgba(0,0,0,0.2);
     }
-    @media (min-width: 640px) {
-      .modal { border-radius: 16px; }
-    }
+    @media (min-width: 640px) { .modal { border-radius: 16px; } }
     .modal-header {
       display: flex;
       align-items: center;
@@ -791,62 +833,37 @@
       border-bottom: 1px solid var(--border);
       margin-bottom: 14px;
     }
-    .modal-header h2 {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .info-box {
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-border);
-      color: #1e3a8a;
-      padding: 10px 12px;
+    .modal-header h2 { margin: 0; font-size: 1.06rem; font-weight: 800; color: var(--ink); }
+    .close-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border-strong); background: #fff; font-size: 1.1rem; font-weight: 700; color: var(--ink); flex-shrink: 0; }
+    .iframe-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
       border-radius: 10px;
-      font-size: 0.83rem;
-      line-height: 1.48;
-      margin-bottom: 12px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border);
     }
-    .warn-box {
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-border);
-      color: #78350f;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.83rem;
-      line-height: 1.48;
-      margin-bottom: 12px;
+    .iframe-wrap.pdf-frame {
+      aspect-ratio: auto;
+      height: 68vh;
+      background: #f1f5f9;
     }
-    .preview-box {
-      border: 1px dashed var(--border-strong);
-      background: #fcfcfd;
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 10px;
-      font-size: 0.94rem;
-    }
+    .iframe-wrap iframe { width: 100%; height: 100%; border: 0; }
 
-    /* Toast */
+    .info-box { background: var(--blue-soft); border: 1px solid var(--blue-border); color: #1e3a8a; padding: 10px 12px; border-radius: 10px; font-size: 0.83rem; line-height: 1.48; margin-bottom: 12px; }
+    .warn-box { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #78350f; padding: 10px 12px; border-radius: 10px; font-size: 0.83rem; line-height: 1.48; margin-bottom: 12px; }
+    .preview-box { border: 1px dashed var(--border-strong); background: #fcfcfd; border-radius: 10px; padding: 12px; margin-top: 10px; font-size: 0.92rem; }
+
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 76px;
       left: 50%;
       transform: translateX(-50%);
       background: #111827;
       color: #fff;
       padding: 10px 16px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       z-index: 200;
       box-shadow: 0 4px 16px rgba(0,0,0,0.22);
@@ -855,17 +872,12 @@
     }
 
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
-    .footer-note {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--ink-subtle);
-      margin-top: 18px;
-    }
+    .footer-note { text-align: center; font-size: 0.78rem; color: var(--ink-subtle); margin-top: 18px; }
 
     /* Print / Save PDF Score Card */
     @media print {
       body { background: #fff !important; font-size: 12pt; }
-      .topbar, .no-print, #homeScreen, #quizScreen, .modal-backdrop, .toast, .footer-note { display: none !important; }
+      .topbar, .main-nav, .bottom-nav, .no-print, #homeScreen, #notesScreen, #videosScreen, #quizScreen, .modal-backdrop, .toast, .footer-note { display: none !important; }
       #resultScreen { display: block !important; }
       .container { max-width: 100%; padding: 0; margin: 0; }
       .card, .score-hero, .review-item { box-shadow: none !important; border-color: #cbd5e1 !important; }
@@ -876,14 +888,14 @@
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Header + Main Navigation Switch Bar -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
+      <div class="brand" id="brandHome" title="Go to Tests">
         <div class="brand-logo">AV</div>
         <div class="brand-text">
           <h1>LearnwithAakashVerma</h1>
-          <p>CBSE Class X &amp; XII Maths Test Portal</p>
+          <p>CBSE Class X &amp; XII Maths Hub</p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -891,19 +903,34 @@
           <span class="sync-dot"></span>
           <span id="syncText">Syncing...</span>
         </span>
-        <button class="btn-header" id="btnRefreshTop" type="button" title="Refresh questions from Google Sheet">&#8635; Sync</button>
-        <button class="btn-header primary-outline" id="btnOpenTeacher" type="button">&#9881; Teacher / Sheet</button>
+        <button class="btn-header" id="btnRefreshTop" type="button" title="Refresh from Google Sheet">&#8635; Sync</button>
+        <button class="btn-header primary-outline teacher-top" id="btnOpenTeacher" type="button">&#9881; Teacher / Sheet</button>
       </div>
     </div>
+    <nav class="main-nav" aria-label="Portal sections">
+      <div class="main-nav-inner">
+        <button class="nav-btn active" data-section="tests" type="button">
+          &#128221; Tests <span class="nav-count" id="navCountTests">25</span>
+        </button>
+        <button class="nav-btn" data-section="notes" type="button">
+          &#128196; Notes &amp; PDFs <span class="nav-count" id="navCountNotes">0</span>
+        </button>
+        <button class="nav-btn" data-section="videos" type="button">
+          &#9654;&#65039; Videos <span class="nav-count" id="navCountVideos">0</span>
+        </button>
+      </div>
+    </nav>
   </header>
 
   <main class="container">
 
-    <!-- HOME / SETUP SCREEN -->
+    <!-- ================================================================ -->
+    <!-- SECTION 1: TESTS HOME SCREEN                                     -->
+    <!-- ================================================================ -->
     <section id="homeScreen">
 
       <div id="syncBanner" class="warn-box hidden">
-        <strong>Using Built-in Starter Bank (25 Qs):</strong> Could not reach live Google Sheet yet. To sync directly from your phone, open the sheet and set <b>Share &rarr; General access &rarr; Anyone with the link (Viewer)</b>, then tap <b>Sync</b>.
+        <strong>Using Built-in Starter Bank (25 Qs):</strong> Could not reach the live Google Sheet yet. Open the sheet and set <b>Share &rarr; General access &rarr; Anyone with the link (Viewer)</b>, then tap <b>Sync</b>.
       </div>
 
       <!-- Class Tabs -->
@@ -933,7 +960,7 @@
         <div class="mode-grid">
           <button class="mode-card active" data-mode="practice" type="button">
             <div class="mode-name">Practice Mode <span>&#10003;</span></div>
-            <div class="mode-desc">Instant Answer Check with step-by-step worked solutions. No timer pressure.</div>
+            <div class="mode-desc">Instant Answer Check with step-by-step worked solutions &amp; video link if added.</div>
           </button>
           <button class="mode-card" data-mode="exam" type="button">
             <div class="mode-name">Board Exam Mode <span>&#9201;</span></div>
@@ -972,8 +999,26 @@
         Start Test &rarr;
       </button>
 
+      <!-- Quick Switch to Notes / Videos -->
+      <div class="switch-strip">
+        <button type="button" class="switch-card" data-go-section="notes">
+          <div>
+            <strong>&#128196; PDF Notes &amp; Worksheets</strong>
+            <small id="quickNotesMeta">Revision sheets &amp; PYQ PDFs</small>
+          </div>
+          <span class="arrow">&rarr;</span>
+        </button>
+        <button type="button" class="switch-card" data-go-section="videos">
+          <div>
+            <strong>&#9654;&#65039; YouTube Video Lectures</strong>
+            <small id="quickVideosMeta">Concept lectures &amp; solutions</small>
+          </div>
+          <span class="arrow">&rarr;</span>
+        </button>
+      </div>
+
       <!-- Attempt History -->
-      <div class="card" style="margin-top:16px;">
+      <div class="card" style="margin-top:14px;">
         <div class="card-title" style="margin-bottom:0; cursor:pointer;" id="historyHeader">
           <span>Recent Attempt History (<span id="histCount">0</span>)</span>
           <span id="historyToggleIcon" style="font-size:0.8rem;">Show &#9662;</span>
@@ -985,11 +1030,104 @@
       </div>
 
       <p class="footer-note">
-        Free Online Practice Portal by <strong>LearnwithAakashVerma</strong> &bull; Equations rendered with KaTeX
+        Free Maths Portal by <strong>LearnwithAakashVerma</strong> &bull; Equations rendered with KaTeX
       </p>
     </section>
 
-    <!-- QUIZ SCREEN -->
+    <!-- ================================================================ -->
+    <!-- SECTION 2: PDF NOTES & WORKSHEETS SCREEN                         -->
+    <!-- ================================================================ -->
+    <section id="notesScreen" class="hidden">
+
+      <div class="class-tabs" role="tablist" aria-label="Select Class for Notes">
+        <button class="class-tab active" data-cls="10" type="button" role="tab">
+          Class X Maths
+          <span class="sub" id="notesCount10">0 PDFs / Sheets</span>
+        </button>
+        <button class="class-tab" data-cls="12" type="button" role="tab">
+          Class XII Maths
+          <span class="sub" id="notesCount12">0 PDFs / Sheets</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="toolbar-row">
+          <input id="notesSearch" class="input" type="search" placeholder="Search chapter, notes or worksheet title..." style="flex:1; min-width:190px;" />
+        </div>
+        <div class="pill-wrap" id="notesTypePills" style="margin-bottom:10px;">
+          <button type="button" class="topic-pill active" data-ntype="ALL">All</button>
+          <button type="button" class="topic-pill" data-ntype="PDF">PDF Notes</button>
+          <button type="button" class="topic-pill" data-ntype="WORKSHEET">Worksheets</button>
+        </div>
+        <div class="pill-wrap" id="notesChapterPills"></div>
+      </div>
+
+      <div id="notesList" class="res-grid"></div>
+
+      <div class="switch-strip">
+        <button type="button" class="switch-card" data-go-section="tests">
+          <div>
+            <strong>&#128221; Practice Mock Tests</strong>
+            <small>Check your preparation with instant score</small>
+          </div>
+          <span class="arrow">&rarr;</span>
+        </button>
+        <button type="button" class="switch-card" data-go-section="videos">
+          <div>
+            <strong>&#9654;&#65039; Watch Video Lectures</strong>
+            <small>LearnwithAakashVerma YouTube lessons</small>
+          </div>
+          <span class="arrow">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 3: YOUTUBE VIDEO LECTURES SCREEN                         -->
+    <!-- ================================================================ -->
+    <section id="videosScreen" class="hidden">
+
+      <div class="class-tabs" role="tablist" aria-label="Select Class for Videos">
+        <button class="class-tab active" data-cls="10" type="button" role="tab">
+          Class X Maths
+          <span class="sub" id="videosCount10">0 Videos</span>
+        </button>
+        <button class="class-tab" data-cls="12" type="button" role="tab">
+          Class XII Maths
+          <span class="sub" id="videosCount12">0 Videos</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="toolbar-row">
+          <input id="videosSearch" class="input" type="search" placeholder="Search video lecture or chapter..." style="flex:1; min-width:190px;" />
+        </div>
+        <div class="pill-wrap" id="videosChapterPills"></div>
+      </div>
+
+      <div id="videosList" class="res-grid"></div>
+
+      <div class="switch-strip">
+        <button type="button" class="switch-card" data-go-section="tests">
+          <div>
+            <strong>&#128221; Take a Mock Test</strong>
+            <small>Timer, instant score &amp; PDF report</small>
+          </div>
+          <span class="arrow">&rarr;</span>
+        </button>
+        <button type="button" class="switch-card" data-go-section="notes">
+          <div>
+            <strong>&#128196; Download Notes &amp; PDFs</strong>
+            <small>Formula sheets &amp; board worksheets</small>
+          </div>
+          <span class="arrow">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- QUIZ SCREEN                                                      -->
+    <!-- ================================================================ -->
     <section id="quizScreen" class="hidden">
 
       <div class="quiz-hud">
@@ -1048,7 +1186,9 @@
       </div>
     </section>
 
-    <!-- RESULT / SCORE CARD SCREEN -->
+    <!-- ================================================================ -->
+    <!-- RESULT / SCORE CARD SCREEN                                       -->
+    <!-- ================================================================ -->
     <section id="resultScreen" class="hidden">
       <div class="score-hero">
         <div class="brand-print">LearnwithAakashVerma &bull; Score Card</div>
@@ -1086,6 +1226,22 @@
 
   </main>
 
+  <!-- STICKY BOTTOM MOBILE NAVIGATION BAR -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Mobile quick switch">
+    <button class="bnav-btn active" data-section="tests" type="button">
+      <span class="ico">&#128221;</span>Tests
+    </button>
+    <button class="bnav-btn" data-section="notes" type="button">
+      <span class="ico">&#128196;</span>Notes
+    </button>
+    <button class="bnav-btn" data-section="videos" type="button">
+      <span class="ico">&#9654;&#65039;</span>Videos
+    </button>
+    <button class="bnav-btn" id="btnBottomTeacher" type="button">
+      <span class="ico">&#9881;</span>Teacher
+    </button>
+  </nav>
+
   <!-- SUBMIT CONFIRMATION MODAL -->
   <div id="submitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
     <div class="modal" style="max-width:420px;">
@@ -1101,6 +1257,24 @@
     </div>
   </div>
 
+  <!-- MEDIA PREVIEW MODAL (YouTube Video & Drive PDF) -->
+  <div id="mediaModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mediaModalTitle">
+    <div class="modal" style="max-width:760px;">
+      <div class="modal-header">
+        <h2 id="mediaModalTitle">Preview</h2>
+        <button class="close-btn" id="btnCloseMediaModal" type="button">&times;</button>
+      </div>
+      <div id="mediaModalFrameWrap" class="iframe-wrap"></div>
+      <div style="display:flex; gap:8px; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-top:12px;">
+        <small id="mediaModalHint" style="color:var(--ink-subtle); font-size:0.78rem;"></small>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a id="mediaDownloadBtn" class="btn btn-secondary btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer">Download</a>
+          <a id="mediaOpenExternal" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Open Externally &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TEACHER / GOOGLE SHEET PANEL MODAL -->
   <div id="teacherModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="teacherModalTitle">
     <div class="modal">
@@ -1110,41 +1284,32 @@
       </div>
 
       <div class="info-box">
-        <strong>One-Time Phone Setup:</strong> Open your linked Google Sheet in the Sheets app, tap <b>Share &rarr; General access &rarr; Anyone with the link (Viewer)</b>. After that, any new row you add with <b>Active = YES</b> automatically shows up for all students!
+        <strong>Manage Everything From Your Phone:</strong> Open your Google Sheet and keep <b>Share &rarr; Anyone with the link (Viewer)</b> ON. Add new questions in <b>Questions</b> and new PDFs/Worksheets/Videos in <b>Resources</b>—no need to re-upload <code>index.html</code> to GitHub!
       </div>
 
       <div class="card" style="background:#f8fafc; box-shadow:none;">
         <div class="card-title">Live Sheet Status</div>
-        <div id="teacherStatusDetails" style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:10px;"></div>
+        <div id="teacherStatusDetails" style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:10px; line-height:1.55;"></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a class="btn btn-primary btn-sm" style="text-decoration:none;" href="https://docs.google.com/spreadsheets/d/1Y73KoCle0q2s_-jfEAazo5SRpguNg9kb2wvlFMGz6uw/edit" target="_blank" rel="noopener noreferrer">Open Google Sheet &#8599;</a>
-          <button id="btnTeacherSync" class="btn btn-success btn-sm" type="button">&#8635; Refresh from Sheet</button>
+          <a class="btn btn-primary btn-sm" href="https://docs.google.com/spreadsheets/d/1Y73KoCle0q2s_-jfEAazo5SRpguNg9kb2wvlFMGz6uw/edit" target="_blank" rel="noopener noreferrer">Open Google Sheet &#8599;</a>
+          <button id="btnTeacherSync" class="btn btn-success btn-sm" type="button">&#8635; Refresh Both Tabs</button>
           <button id="btnExportJSON" class="btn btn-secondary btn-sm" type="button">Export JSON</button>
         </div>
       </div>
 
-      <div class="card" style="box-shadow:none;">
-        <div class="card-title">Custom CSV Link (Optional)</div>
-        <div class="field">
-          <label for="customCsvUrl">Paste a Published Google Sheet CSV URL (leave blank to use default sheet)</label>
-          <input id="customCsvUrl" class="input" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" />
-        </div>
-        <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
-          <button id="btnSaveCsvUrl" class="btn btn-primary btn-sm" type="button">Save &amp; Sync URL</button>
-          <button id="btnResetCsvUrl" class="btn btn-secondary btn-sm" type="button">Reset to Default Sheet</button>
-        </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-mtab="qbuilder">Add Question Row</button>
+        <button type="button" class="modal-tab" data-mtab="rbuilder">Add PDF / Video Row</button>
       </div>
 
-      <div class="card" style="box-shadow:none;">
-        <div class="card-title">Mobile Row Builder (Live KaTeX Preview)</div>
-        <p style="margin:0 0 10px; font-size:0.82rem; color:var(--ink-muted);">
-          Type a question with single-backslash LaTeX (e.g. <code>$\frac{1}{2}$</code>), verify the preview, then tap <b>Copy Row for Google Sheet</b> and paste into the next blank row (Column A) in the Sheets app!
+      <!-- TAB A: Question Row Builder -->
+      <div id="mtabQBuilder" class="card" style="box-shadow:none;">
+        <div class="card-title">Question Row Builder (Live KaTeX Preview)</div>
+        <p style="margin:0 0 10px; font-size:0.81rem; color:var(--ink-muted);">
+          Use single-backslash LaTeX (e.g. <code>$\frac{1}{2}$</code>). Tap <b>Copy Row for Questions Tab</b> and paste into Column A of the next empty row in Google Sheets!
         </p>
         <div class="field-grid">
-          <div class="field">
-            <label for="tbId">ID</label>
-            <input id="tbId" class="input" type="text" placeholder="e.g. X-13" />
-          </div>
+          <div class="field"><label for="tbId">ID</label><input id="tbId" class="input" type="text" placeholder="e.g. X-13" /></div>
           <div class="field">
             <label for="tbClass">Class</label>
             <select id="tbClass" class="select">
@@ -1152,10 +1317,7 @@
               <option value="12">12 (Class XII)</option>
             </select>
           </div>
-          <div class="field" style="grid-column:1 / -1;">
-            <label for="tbTopic">Test_Name / Chapter</label>
-            <input id="tbTopic" class="input" type="text" placeholder="e.g. Triangles Test 1" />
-          </div>
+          <div class="field" style="grid-column:1 / -1;"><label for="tbTopic">Test_Name / Chapter</label><input id="tbTopic" class="input" type="text" placeholder="e.g. Triangles Test 1" /></div>
         </div>
         <div class="field" style="margin-top:8px;">
           <label for="tbQ">Question</label>
@@ -1185,11 +1347,81 @@
           <label for="tbExp">Explanation (Worked Solution)</label>
           <textarea id="tbExp" class="textarea" placeholder="e.g. $\cos\theta = \sqrt{1 - \sin^2\theta} = \frac{4}{5}$"></textarea>
         </div>
+        <div class="field" style="margin-top:8px;">
+          <label for="tbVideo">Video_Link (Optional YouTube solution link — Column L)</label>
+          <input id="tbVideo" class="input" type="url" placeholder="https://youtu.be/..." />
+        </div>
         <div class="preview-box" id="tbPreview">Live KaTeX preview will appear here as you type...</div>
         <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-          <button id="btnCopyTSV" class="btn btn-primary btn-sm" type="button">Copy Row for Google Sheet</button>
+          <button id="btnCopyTSV" class="btn btn-primary btn-sm" type="button">Copy Row for Questions Tab</button>
           <button id="btnCopyCSV" class="btn btn-secondary btn-sm" type="button">Copy as CSV Row</button>
           <button id="btnClearBuilder" class="btn btn-secondary btn-sm" type="button">Clear Form</button>
+        </div>
+      </div>
+
+      <!-- TAB B: Resource Row Builder (PDF / Worksheet / Video) -->
+      <div id="mtabRBuilder" class="card hidden" style="box-shadow:none;">
+        <div class="card-title">Resource Row Builder (Notes, Worksheets &amp; Videos)</div>
+        <p style="margin:0 0 10px; font-size:0.81rem; color:var(--ink-muted);">
+          Create a row for the <b>Resources</b> tab. For PDFs/Worksheets, paste a Google Drive share link (set to <b>Anyone with the link &rarr; Viewer</b>). For Videos, paste a YouTube link.
+        </p>
+        <div class="field-grid">
+          <div class="field"><label for="rbId">ID</label><input id="rbId" class="input" type="text" placeholder="e.g. R-04" /></div>
+          <div class="field">
+            <label for="rbClass">Class</label>
+            <select id="rbClass" class="select">
+              <option value="10">10 (Class X)</option>
+              <option value="12">12 (Class XII)</option>
+            </select>
+          </div>
+          <div class="field"><label for="rbChapter">Chapter</label><input id="rbChapter" class="input" type="text" placeholder="e.g. 3D Geometry" /></div>
+          <div class="field">
+            <label for="rbType">Type</label>
+            <select id="rbType" class="select">
+              <option value="PDF">PDF (Notes)</option>
+              <option value="Worksheet">Worksheet (PYQ / Practice)</option>
+              <option value="Video">Video (YouTube)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-top:8px;">
+          <label for="rbTitle">Title</label>
+          <input id="rbTitle" class="input" type="text" placeholder="e.g. Shortest Distance 5-Mark Important Lecture" />
+        </div>
+        <div class="field-grid" style="margin-top:8px;">
+          <div class="field" style="grid-column:1 / -1;">
+            <label for="rbLink">Link (Google Drive or YouTube URL)</label>
+            <input id="rbLink" class="input" type="url" placeholder="https://drive.google.com/file/d/... or https://youtu.be/..." />
+          </div>
+          <div class="field">
+            <label for="rbActive">Active</label>
+            <select id="rbActive" class="select">
+              <option value="YES">YES (Visible)</option><option value="NO">NO (Hidden)</option>
+            </select>
+          </div>
+        </div>
+        <div class="preview-box" id="rbPreview">Paste a Google Drive or YouTube link above to verify detection...</div>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <button id="btnCopyResTSV" class="btn btn-primary btn-sm" type="button">Copy Row for Resources Tab</button>
+          <button id="btnCopyResCSV" class="btn btn-secondary btn-sm" type="button">Copy as CSV Row</button>
+          <button id="btnClearResBuilder" class="btn btn-secondary btn-sm" type="button">Clear Form</button>
+        </div>
+      </div>
+
+      <!-- Optional Custom CSV URLs -->
+      <div class="card" style="box-shadow:none;">
+        <div class="card-title">Custom CSV Links (Optional)</div>
+        <div class="field">
+          <label for="customCsvUrl">Questions CSV URL (leave blank for default sheet)</label>
+          <input id="customCsvUrl" class="input" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" />
+        </div>
+        <div class="field" style="margin-top:8px;">
+          <label for="customResCsvUrl">Resources CSV URL (leave blank for default Resources tab)</label>
+          <input id="customResCsvUrl" class="input" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" />
+        </div>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <button id="btnSaveCsvUrl" class="btn btn-primary btn-sm" type="button">Save &amp; Sync URLs</button>
+          <button id="btnResetCsvUrl" class="btn btn-secondary btn-sm" type="button">Reset to Default Sheet</button>
         </div>
       </div>
     </div>
@@ -1199,38 +1431,47 @@
 
   <script>
     // =========================================================================
-    // CONFIGURATION: Live Google Sheet Connection
+    // CONFIGURATION: Live Google Sheet Connection (Questions + Resources)
     // =========================================================================
     const SHEET_ID = "1Y73KoCle0q2s_-jfEAazo5SRpguNg9kb2wvlFMGz6uw";
     const SHEET_EDIT_URL = "https://docs.google.com/spreadsheets/d/1Y73KoCle0q2s_-jfEAazo5SRpguNg9kb2wvlFMGz6uw/edit";
     const DEFAULT_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1Y73KoCle0q2s_-jfEAazo5SRpguNg9kb2wvlFMGz6uw/gviz/tq?tqx=out:csv&headers=1&sheet=Questions";
     const FALLBACK_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1Y73KoCle0q2s_-jfEAazo5SRpguNg9kb2wvlFMGz6uw/gviz/tq?tqx=out:csv&headers=1";
+    const DEFAULT_RESOURCES_CSV_URL = "https://docs.google.com/spreadsheets/d/1Y73KoCle0q2s_-jfEAazo5SRpguNg9kb2wvlFMGz6uw/gviz/tq?tqx=out:csv&headers=1&sheet=Resources";
     const PORTAL_URL = "https://aaksz.github.io/Maths-Test-Portal-/";
 
     const STORAGE_KEYS = {
-      customUrl: "lwav_custom_sheet_csv_v1",
+      customQUrl: "lwav_custom_sheet_csv_v1",
+      customRUrl: "lwav_custom_resources_csv_v1",
       cachedQs: "lwav_cached_sheet_questions_v1",
       cachedMeta: "lwav_cached_sheet_meta_v1",
+      cachedRes: "lwav_cached_resources_v1",
       history: "lwav_attempt_history_v1",
       studentName: "lwav_student_name_v1"
     };
 
     // Verified 25-Question Built-in Fallback Bank (12 Class X + 13 Class XII)
-    const BUILTIN_QUESTIONS = [{"id": "X-01", "cls": "10", "topic": "Real Numbers & Polynomials", "q": "If $\\text{HCF}(306, 657) = 9$, then $\\text{LCM}(306, 657)$ is:", "opts": ["22338", "22833", "23238", "21338"], "ans": 0, "exp": "Using $\\text{HCF}(a,b) \\times \\text{LCM}(a,b) = a \\times b$, we get $\\text{LCM} = \\frac{306 \\times 657}{9} = 34 \\times 657 = 22338$."}, {"id": "X-02", "cls": "10", "topic": "Real Numbers & Polynomials", "q": "If $\\alpha$ and $\\beta$ are the zeroes of the polynomial $p(x) = 2x^2 - 5x + 3$, then the value of $\\alpha + \\beta + \\alpha\\beta$ is:", "opts": ["2", "4", "$\\frac{5}{2}$", "$-\\frac{1}{2}$"], "ans": 1, "exp": "Here $a=2, b=-5, c=3$. So $\\alpha + \\beta = \\frac{5}{2}$ and $\\alpha\\beta = \\frac{3}{2}$. Therefore, $\\alpha + \\beta + \\alpha\\beta = \\frac{5}{2} + \\frac{3}{2} = \\frac{8}{2} = 4$."}, {"id": "X-03", "cls": "10", "topic": "Real Numbers & Polynomials", "q": "For what value of $k$ does the pair of equations $kx + 2y = 5$ and $3x + y = 1$ have a unique solution?", "opts": ["$k = 6$", "$k \\neq 6$", "$k = \\frac{3}{2}$", "$k \\neq \\frac{3}{2}$"], "ans": 1, "exp": "For a unique solution, $\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2} \\Rightarrow \\frac{k}{3} \\neq \\frac{2}{1} \\Rightarrow k \\neq 6$."}, {"id": "X-04", "cls": "10", "topic": "Algebra & AP", "q": "If the quadratic equation $2x^2 - 4x + k = 0$ has equal real roots, then the value of $k$ is:", "opts": ["1", "2", "4", "-2"], "ans": 1, "exp": "For equal real roots, $D = b^2 - 4ac = 0 \\Rightarrow (-4)^2 - 4(2)(k) = 0 \\Rightarrow 16 - 8k = 0 \\Rightarrow k = 2$."}, {"id": "X-05", "cls": "10", "topic": "Algebra & AP", "q": "Which term of the AP $3, 8, 13, 18, \\dots$ is $78$?", "opts": ["14th", "15th", "16th", "17th"], "ans": 2, "exp": "Here $a = 3, d = 5, a_n = 78$. Using $a_n = a + (n-1)d$, we get $78 = 3 + (n-1)5 \\Rightarrow 5(n-1) = 75 \\Rightarrow n = 16$."}, {"id": "X-06", "cls": "10", "topic": "Geometry & Coordinate", "q": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$. If $AD = 2\\text{ cm}$, $DB = 4\\text{ cm}$ and $AE = 3\\text{ cm}$, then $EC$ equals:", "opts": ["$4\\text{ cm}$", "$5\\text{ cm}$", "$6\\text{ cm}$", "$9\\text{ cm}$"], "ans": 2, "exp": "By Basic Proportionality Theorem (BPT), $\\frac{AD}{DB} = \\frac{AE}{EC} \\Rightarrow \\frac{2}{4} = \\frac{3}{EC} \\Rightarrow EC = 6\\text{ cm}$."}, {"id": "X-07", "cls": "10", "topic": "Geometry & Coordinate", "q": "The distance between the points $A(2, -3)$ and $B(-6, 3)$ is:", "opts": ["8 units", "10 units", "6 units", "$2\\sqrt{13}$ units"], "ans": 1, "exp": "By distance formula, $AB = \\sqrt{(-6-2)^2 + (3-(-3))^2} = \\sqrt{(-8)^2 + 6^2} = \\sqrt{64+36} = \\sqrt{100} = 10\\text{ units}$."}, {"id": "X-08", "cls": "10", "topic": "Trigonometry & Mensuration", "q": "The value of $\\frac{2\\tan 30^\\circ}{1 + \\tan^2 30^\\circ}$ is equal to:", "opts": ["$\\sin 60^\\circ$", "$\\cos 60^\\circ$", "$\\tan 60^\\circ$", "$\\sin 30^\\circ$"], "ans": 0, "exp": "Since $\\tan 30^\\circ = \\frac{1}{\\sqrt{3}}$, $\\frac{2/\\sqrt{3}}{1 + 1/3} = \\frac{2/\\sqrt{3}}{4/3} = \\frac{\\sqrt{3}}{2} = \\sin 60^\\circ$."}, {"id": "X-09", "cls": "10", "topic": "Trigonometry & Mensuration", "q": "A tangent $PQ$ at a point $P$ of a circle of radius $5\\text{ cm}$ meets a line through the centre $O$ at a point $Q$ so that $OQ = 13\\text{ cm}$. Length $PQ$ is:", "opts": ["$8\\text{ cm}$", "$12\\text{ cm}$", "$\\sqrt{194}\\text{ cm}$", "$10\\text{ cm}$"], "ans": 1, "exp": "Since radius $OP \\perp$ tangent $PQ$, by Pythagoras theorem $PQ = \\sqrt{OQ^2 - OP^2} = \\sqrt{13^2 - 5^2} = \\sqrt{144} = 12\\text{ cm}$."}, {"id": "X-10", "cls": "10", "topic": "Trigonometry & Mensuration", "q": "The area of a sector of a circle with radius $6\\text{ cm}$ and central angle $60^\\circ$ is (take $\\pi = \\frac{22}{7}$):", "opts": ["$\\frac{132}{7}\\text{ cm}^2$", "$\\frac{66}{7}\\text{ cm}^2$", "$\\frac{132}{14}\\text{ cm}^2$", "$\\frac{264}{7}\\text{ cm}^2$"], "ans": 0, "exp": "$\\text{Area} = \\frac{\\theta}{360^\\circ}\\pi r^2 = \\frac{60}{360} \\times \\frac{22}{7} \\times 6^2 = \\frac{1}{6} \\times \\frac{22}{7} \\times 36 = \\frac{132}{7}\\text{ cm}^2$."}, {"id": "X-11", "cls": "10", "topic": "Statistics & Probability", "q": "If the mean and median of a moderately skewed distribution are $24$ and $26$ respectively, then its empirical mode is:", "opts": ["28", "30", "25", "22"], "ans": 1, "exp": "By empirical formula, $\\text{Mode} = 3(\\text{Median}) - 2(\\text{Mean}) = 3(26) - 2(24) = 78 - 48 = 30$."}, {"id": "X-12", "cls": "10", "topic": "Statistics & Probability", "q": "Two fair dice are thrown simultaneously. The probability that the sum of the two numbers appearing on the top is $8$ is:", "opts": ["$\\frac{1}{6}$", "$\\frac{5}{36}$", "$\\frac{1}{9}$", "$\\frac{7}{36}$"], "ans": 1, "exp": "Total outcomes $= 36$. Favourable pairs for sum $8$ are $(2,6),(3,5),(4,4),(5,3),(6,2)$, i.e., $5$ pairs. So $P = \\frac{5}{36}$."}, {"id": "XII-01", "cls": "12", "topic": "Relations, ITF & Matrices", "q": "The principal value of $\\cos^{-1}\\left(-\\frac{1}{2}\\right)$ is:", "opts": ["$\\frac{\\pi}{3}$", "$-\\frac{\\pi}{3}$", "$\\frac{2\\pi}{3}$", "$\\frac{5\\pi}{6}$"], "ans": 2, "exp": "The principal value branch of $\\cos^{-1} x$ is $[0, \\pi]$. Since $\\cos\\left(\\frac{2\\pi}{3}\\right) = -\\frac{1}{2}$, the principal value is $\\frac{2\\pi}{3}$."}, {"id": "XII-02", "cls": "12", "topic": "Relations, ITF & Matrices", "q": "If $A$ is a square matrix of order $3$ and $|A| = 4$, then $|2A|$ is equal to:", "opts": ["8", "12", "32", "64"], "ans": 2, "exp": "For a square matrix of order $n$, $|kA| = k^n |A|$. Hence $|2A| = 2^3 \\times 4 = 8 \\times 4 = 32$."}, {"id": "XII-03", "cls": "12", "topic": "Relations, ITF & Matrices", "q": "If $A$ is a square matrix of order $3$ with $|A| = 5$, then $|\\text{adj } A|$ equals:", "opts": ["5", "25", "125", "15"], "ans": 1, "exp": "Using the property $|\\text{adj } A| = |A|^{n-1}$ with $n = 3$, we get $|\\text{adj } A| = 5^{3-1} = 5^2 = 25$."}, {"id": "XII-04", "cls": "12", "topic": "Calculus", "q": "If $y = \\sin(x^2)$, then $\\frac{dy}{dx}$ is:", "opts": ["$\\cos(x^2)$", "$2x\\cos(x^2)$", "$2\\sin(x)\\cos(x)$", "$-2x\\cos(x^2)$"], "ans": 1, "exp": "Applying the chain rule, $\\frac{dy}{dx} = \\cos(x^2) \\cdot \\frac{d}{dx}(x^2) = 2x\\cos(x^2)$."}, {"id": "XII-05", "cls": "12", "topic": "Calculus", "q": "The function $f(x) = x^2 - 4x + 6$ is strictly increasing on the interval:", "opts": ["$(-\\infty, 2)$", "$(2, \\infty)$", "$(-\\infty, 4)$", "$(4, \\infty)$"], "ans": 1, "exp": "$f'(x) = 2x - 4$. For strictly increasing, $f'(x) > 0 \\Rightarrow 2x - 4 > 0 \\Rightarrow x > 2$, i.e., $(2, \\infty)$."}, {"id": "XII-06", "cls": "12", "topic": "Calculus", "q": "The value of $\\int_0^1 \\frac{dx}{1 + x^2}$ is:", "opts": ["$\\frac{\\pi}{2}$", "$\\frac{\\pi}{4}$", "$\\frac{\\pi}{3}$", "$\\pi$"], "ans": 1, "exp": "$\\int_0^1 \\frac{dx}{1+x^2} = [\\tan^{-1} x]_0^1 = \\tan^{-1}(1) - \\tan^{-1}(0) = \\frac{\\pi}{4} - 0 = \\frac{\\pi}{4}$."}, {"id": "XII-07", "cls": "12", "topic": "Calculus", "q": "The value of $\\int e^x (\\sin x + \\cos x)\\,dx$ is:", "opts": ["$e^x \\cos x + C$", "$e^x \\sin x + C$", "$-e^x \\sin x + C$", "$e^x(\\sin x - \\cos x) + C$"], "ans": 1, "exp": "Using $\\int e^x[f(x) + f'(x)]\\,dx = e^x f(x) + C$ with $f(x) = \\sin x$ and $f'(x) = \\cos x$, the integral is $e^x\\sin x + C$."}, {"id": "XII-08", "cls": "12", "topic": "Calculus", "q": "The sum of the order and degree of the differential equation $\\left(\\frac{d^2y}{dx^2}\\right)^3 + \\left(\\frac{dy}{dx}\\right)^2 + y = 0$ is:", "opts": ["3", "4", "5", "6"], "ans": 2, "exp": "The highest order derivative is $\\frac{d^2y}{dx^2}$, so order $= 2$ and its exponent is degree $= 3$. Sum $= 2 + 3 = 5$."}, {"id": "XII-09", "cls": "12", "topic": "Vectors & 3D Geometry", "q": "The unit vector in the direction of $\\vec{a} = 2\\hat{i} - \\hat{j} + 2\\hat{k}$ is:", "opts": ["$\\frac{2\\hat{i} - \\hat{j} + 2\\hat{k}}{3}$", "$\\frac{2\\hat{i} - \\hat{j} + 2\\hat{k}}{5}$", "$\\frac{2\\hat{i} - \\hat{j} + 2\\hat{k}}{9}$", "$2\\hat{i} - \\hat{j} + 2\\hat{k}$"], "ans": 0, "exp": "$|\\vec{a}| = \\sqrt{2^2 + (-1)^2 + 2^2} = \\sqrt{9} = 3$. Thus $\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|} = \\frac{2\\hat{i} - \\hat{j} + 2\\hat{k}}{3}$."}, {"id": "XII-10", "cls": "12", "topic": "Vectors & 3D Geometry", "q": "The projection of the vector $\\vec{a} = \\hat{i} + 2\\hat{j} + \\hat{k}$ on the vector $\\vec{b} = 2\\hat{i} + 3\\hat{j} + 6\\hat{k}$ is:", "opts": ["2", "$\\frac{7}{2}$", "$\\frac{12}{7}$", "$\\frac{14}{\\sqrt{6}}$"], "ans": 0, "exp": "$\\text{Projection} = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|} = \\frac{1(2) + 2(3) + 1(6)}{\\sqrt{2^2 + 3^2 + 6^2}} = \\frac{14}{7} = 2$."}, {"id": "XII-11", "cls": "12", "topic": "Vectors & 3D Geometry", "q": "The direction cosines of a line making equal angles with the positive coordinate axes are:", "opts": ["$\\left(\\frac{1}{3}, \\frac{1}{3}, \\frac{1}{3}\\right)$", "$\\left(\\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}\\right)$", "$\\left(\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}}\\right)$", "$(1, 1, 1)$"], "ans": 1, "exp": "Since $l = m = n > 0$ and $l^2 + m^2 + n^2 = 1$, we have $3l^2 = 1 \\Rightarrow l = m = n = \\frac{1}{\\sqrt{3}}$."}, {"id": "XII-12", "cls": "12", "topic": "Probability & Assertion-Reason", "q": "If $P(A) = 0.4$, $P(B) = 0.8$ and $P(B \\mid A) = 0.6$, then $P(A \\cap B)$ is:", "opts": ["0.24", "0.48", "0.32", "0.60"], "ans": 0, "exp": "Using conditional probability, $P(A \\cap B) = P(A) \\times P(B \\mid A) = 0.4 \\times 0.6 = 0.24$."}, {"id": "XII-13", "cls": "12", "topic": "Probability & Assertion-Reason", "q": "Assertion (A): The relation $R = \\{(a, a) : a \\in A\\}$ on any non-empty set $A$ is an equivalence relation. Reason (R): $R$ is reflexive, symmetric and transitive.", "opts": ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is not the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], "ans": 0, "exp": "The identity relation contains $(a,a)$ for every $a \\in A$, so it satisfies reflexivity, symmetry, and transitivity. Hence both A and R are true and R explains A."}];
+    const BUILTIN_QUESTIONS = [{"id": "X-01", "cls": "10", "topic": "Real Numbers & Polynomials", "q": "If $\\text{HCF}(306, 657) = 9$, then $\\text{LCM}(306, 657)$ is:", "opts": ["22338", "22833", "23238", "21338"], "ans": 0, "exp": "Using $\\text{HCF}(a,b) \\times \\text{LCM}(a,b) = a \\times b$, we get $\\text{LCM} = \\frac{306 \\times 657}{9} = 34 \\times 657 = 22338$.", "videoLink": ""}, {"id": "X-02", "cls": "10", "topic": "Real Numbers & Polynomials", "q": "If $\\alpha$ and $\\beta$ are the zeroes of the polynomial $p(x) = 2x^2 - 5x + 3$, then the value of $\\alpha + \\beta + \\alpha\\beta$ is:", "opts": ["2", "4", "$\\frac{5}{2}$", "$-\\frac{1}{2}$"], "ans": 1, "exp": "Here $a=2, b=-5, c=3$. So $\\alpha + \\beta = \\frac{5}{2}$ and $\\alpha\\beta = \\frac{3}{2}$. Therefore, $\\alpha + \\beta + \\alpha\\beta = \\frac{5}{2} + \\frac{3}{2} = \\frac{8}{2} = 4$.", "videoLink": ""}, {"id": "X-03", "cls": "10", "topic": "Real Numbers & Polynomials", "q": "For what value of $k$ does the pair of equations $kx + 2y = 5$ and $3x + y = 1$ have a unique solution?", "opts": ["$k = 6$", "$k \\neq 6$", "$k = \\frac{3}{2}$", "$k \\neq \\frac{3}{2}$"], "ans": 1, "exp": "For a unique solution, $\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2} \\Rightarrow \\frac{k}{3} \\neq \\frac{2}{1} \\Rightarrow k \\neq 6$.", "videoLink": ""}, {"id": "X-04", "cls": "10", "topic": "Algebra & AP", "q": "If the quadratic equation $2x^2 - 4x + k = 0$ has equal real roots, then the value of $k$ is:", "opts": ["1", "2", "4", "-2"], "ans": 1, "exp": "For equal real roots, $D = b^2 - 4ac = 0 \\Rightarrow (-4)^2 - 4(2)(k) = 0 \\Rightarrow 16 - 8k = 0 \\Rightarrow k = 2$.", "videoLink": ""}, {"id": "X-05", "cls": "10", "topic": "Algebra & AP", "q": "Which term of the AP $3, 8, 13, 18, \\dots$ is $78$?", "opts": ["14th", "15th", "16th", "17th"], "ans": 2, "exp": "Here $a = 3, d = 5, a_n = 78$. Using $a_n = a + (n-1)d$, we get $78 = 3 + (n-1)5 \\Rightarrow 5(n-1) = 75 \\Rightarrow n = 16$.", "videoLink": ""}, {"id": "X-06", "cls": "10", "topic": "Geometry & Coordinate", "q": "In $\\triangle ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$. If $AD = 2\\text{ cm}$, $DB = 4\\text{ cm}$ and $AE = 3\\text{ cm}$, then $EC$ equals:", "opts": ["$4\\text{ cm}$", "$5\\text{ cm}$", "$6\\text{ cm}$", "$9\\text{ cm}$"], "ans": 2, "exp": "By Basic Proportionality Theorem (BPT), $\\frac{AD}{DB} = \\frac{AE}{EC} \\Rightarrow \\frac{2}{4} = \\frac{3}{EC} \\Rightarrow EC = 6\\text{ cm}$.", "videoLink": ""}, {"id": "X-07", "cls": "10", "topic": "Geometry & Coordinate", "q": "The distance between the points $A(2, -3)$ and $B(-6, 3)$ is:", "opts": ["8 units", "10 units", "6 units", "$2\\sqrt{13}$ units"], "ans": 1, "exp": "By distance formula, $AB = \\sqrt{(-6-2)^2 + (3-(-3))^2} = \\sqrt{(-8)^2 + 6^2} = \\sqrt{64+36} = \\sqrt{100} = 10\\text{ units}$.", "videoLink": ""}, {"id": "X-08", "cls": "10", "topic": "Trigonometry & Mensuration", "q": "The value of $\\frac{2\\tan 30^\\circ}{1 + \\tan^2 30^\\circ}$ is equal to:", "opts": ["$\\sin 60^\\circ$", "$\\cos 60^\\circ$", "$\\tan 60^\\circ$", "$\\sin 30^\\circ$"], "ans": 0, "exp": "Since $\\tan 30^\\circ = \\frac{1}{\\sqrt{3}}$, $\\frac{2/\\sqrt{3}}{1 + 1/3} = \\frac{2/\\sqrt{3}}{4/3} = \\frac{\\sqrt{3}}{2} = \\sin 60^\\circ$.", "videoLink": ""}, {"id": "X-09", "cls": "10", "topic": "Trigonometry & Mensuration", "q": "A tangent $PQ$ at a point $P$ of a circle of radius $5\\text{ cm}$ meets a line through the centre $O$ at a point $Q$ so that $OQ = 13\\text{ cm}$. Length $PQ$ is:", "opts": ["$8\\text{ cm}$", "$12\\text{ cm}$", "$\\sqrt{194}\\text{ cm}$", "$10\\text{ cm}$"], "ans": 1, "exp": "Since radius $OP \\perp$ tangent $PQ$, by Pythagoras theorem $PQ = \\sqrt{OQ^2 - OP^2} = \\sqrt{13^2 - 5^2} = \\sqrt{144} = 12\\text{ cm}$.", "videoLink": ""}, {"id": "X-10", "cls": "10", "topic": "Trigonometry & Mensuration", "q": "The area of a sector of a circle with radius $6\\text{ cm}$ and central angle $60^\\circ$ is (take $\\pi = \\frac{22}{7}$):", "opts": ["$\\frac{132}{7}\\text{ cm}^2$", "$\\frac{66}{7}\\text{ cm}^2$", "$\\frac{132}{14}\\text{ cm}^2$", "$\\frac{264}{7}\\text{ cm}^2$"], "ans": 0, "exp": "$\\text{Area} = \\frac{\\theta}{360^\\circ}\\pi r^2 = \\frac{60}{360} \\times \\frac{22}{7} \\times 6^2 = \\frac{1}{6} \\times \\frac{22}{7} \\times 36 = \\frac{132}{7}\\text{ cm}^2$.", "videoLink": ""}, {"id": "X-11", "cls": "10", "topic": "Statistics & Probability", "q": "If the mean and median of a moderately skewed distribution are $24$ and $26$ respectively, then its empirical mode is:", "opts": ["28", "30", "25", "22"], "ans": 1, "exp": "By empirical formula, $\\text{Mode} = 3(\\text{Median}) - 2(\\text{Mean}) = 3(26) - 2(24) = 78 - 48 = 30$.", "videoLink": ""}, {"id": "X-12", "cls": "10", "topic": "Statistics & Probability", "q": "Two fair dice are thrown simultaneously. The probability that the sum of the two numbers appearing on the top is $8$ is:", "opts": ["$\\frac{1}{6}$", "$\\frac{5}{36}$", "$\\frac{1}{9}$", "$\\frac{7}{36}$"], "ans": 1, "exp": "Total outcomes $= 36$. Favourable pairs for sum $8$ are $(2,6),(3,5),(4,4),(5,3),(6,2)$, i.e., $5$ pairs. So $P = \\frac{5}{36}$.", "videoLink": ""}, {"id": "XII-01", "cls": "12", "topic": "Relations, ITF & Matrices", "q": "The principal value of $\\cos^{-1}\\left(-\\frac{1}{2}\\right)$ is:", "opts": ["$\\frac{\\pi}{3}$", "$-\\frac{\\pi}{3}$", "$\\frac{2\\pi}{3}$", "$\\frac{5\\pi}{6}$"], "ans": 2, "exp": "The principal value branch of $\\cos^{-1} x$ is $[0, \\pi]$. Since $\\cos\\left(\\frac{2\\pi}{3}\\right) = -\\frac{1}{2}$, the principal value is $\\frac{2\\pi}{3}$.", "videoLink": ""}, {"id": "XII-02", "cls": "12", "topic": "Relations, ITF & Matrices", "q": "If $A$ is a square matrix of order $3$ and $|A| = 4$, then $|2A|$ is equal to:", "opts": ["8", "12", "32", "64"], "ans": 2, "exp": "For a square matrix of order $n$, $|kA| = k^n |A|$. Hence $|2A| = 2^3 \\times 4 = 8 \\times 4 = 32$.", "videoLink": ""}, {"id": "XII-03", "cls": "12", "topic": "Relations, ITF & Matrices", "q": "If $A$ is a square matrix of order $3$ with $|A| = 5$, then $|\\text{adj } A|$ equals:", "opts": ["5", "25", "125", "15"], "ans": 1, "exp": "Using the property $|\\text{adj } A| = |A|^{n-1}$ with $n = 3$, we get $|\\text{adj } A| = 5^{3-1} = 5^2 = 25$.", "videoLink": ""}, {"id": "XII-04", "cls": "12", "topic": "Calculus", "q": "If $y = \\sin(x^2)$, then $\\frac{dy}{dx}$ is:", "opts": ["$\\cos(x^2)$", "$2x\\cos(x^2)$", "$2\\sin(x)\\cos(x)$", "$-2x\\cos(x^2)$"], "ans": 1, "exp": "Applying the chain rule, $\\frac{dy}{dx} = \\cos(x^2) \\cdot \\frac{d}{dx}(x^2) = 2x\\cos(x^2)$.", "videoLink": ""}, {"id": "XII-05", "cls": "12", "topic": "Calculus", "q": "The function $f(x) = x^2 - 4x + 6$ is strictly increasing on the interval:", "opts": ["$(-\\infty, 2)$", "$(2, \\infty)$", "$(-\\infty, 4)$", "$(4, \\infty)$"], "ans": 1, "exp": "$f'(x) = 2x - 4$. For strictly increasing, $f'(x) > 0 \\Rightarrow 2x - 4 > 0 \\Rightarrow x > 2$, i.e., $(2, \\infty)$.", "videoLink": ""}, {"id": "XII-06", "cls": "12", "topic": "Calculus", "q": "The value of $\\int_0^1 \\frac{dx}{1 + x^2}$ is:", "opts": ["$\\frac{\\pi}{2}$", "$\\frac{\\pi}{4}$", "$\\frac{\\pi}{3}$", "$\\pi$"], "ans": 1, "exp": "$\\int_0^1 \\frac{dx}{1+x^2} = [\\tan^{-1} x]_0^1 = \\tan^{-1}(1) - \\tan^{-1}(0) = \\frac{\\pi}{4} - 0 = \\frac{\\pi}{4}$.", "videoLink": ""}, {"id": "XII-07", "cls": "12", "topic": "Calculus", "q": "The value of $\\int e^x (\\sin x + \\cos x)\\,dx$ is:", "opts": ["$e^x \\cos x + C$", "$e^x \\sin x + C$", "$-e^x \\sin x + C$", "$e^x(\\sin x - \\cos x) + C$"], "ans": 1, "exp": "Using $\\int e^x[f(x) + f'(x)]\\,dx = e^x f(x) + C$ with $f(x) = \\sin x$ and $f'(x) = \\cos x$, the integral is $e^x\\sin x + C$.", "videoLink": ""}, {"id": "XII-08", "cls": "12", "topic": "Calculus", "q": "The sum of the order and degree of the differential equation $\\left(\\frac{d^2y}{dx^2}\\right)^3 + \\left(\\frac{dy}{dx}\\right)^2 + y = 0$ is:", "opts": ["3", "4", "5", "6"], "ans": 2, "exp": "The highest order derivative is $\\frac{d^2y}{dx^2}$, so order $= 2$ and its exponent is degree $= 3$. Sum $= 2 + 3 = 5$.", "videoLink": ""}, {"id": "XII-09", "cls": "12", "topic": "Vectors & 3D Geometry", "q": "The unit vector in the direction of $\\vec{a} = 2\\hat{i} - \\hat{j} + 2\\hat{k}$ is:", "opts": ["$\\frac{2\\hat{i} - \\hat{j} + 2\\hat{k}}{3}$", "$\\frac{2\\hat{i} - \\hat{j} + 2\\hat{k}}{5}$", "$\\frac{2\\hat{i} - \\hat{j} + 2\\hat{k}}{9}$", "$2\\hat{i} - \\hat{j} + 2\\hat{k}$"], "ans": 0, "exp": "$|\\vec{a}| = \\sqrt{2^2 + (-1)^2 + 2^2} = \\sqrt{9} = 3$. Thus $\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|} = \\frac{2\\hat{i} - \\hat{j} + 2\\hat{k}}{3}$.", "videoLink": ""}, {"id": "XII-10", "cls": "12", "topic": "Vectors & 3D Geometry", "q": "The projection of the vector $\\vec{a} = \\hat{i} + 2\\hat{j} + \\hat{k}$ on the vector $\\vec{b} = 2\\hat{i} + 3\\hat{j} + 6\\hat{k}$ is:", "opts": ["2", "$\\frac{7}{2}$", "$\\frac{12}{7}$", "$\\frac{14}{\\sqrt{6}}$"], "ans": 0, "exp": "$\\text{Projection} = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|} = \\frac{1(2) + 2(3) + 1(6)}{\\sqrt{2^2 + 3^2 + 6^2}} = \\frac{14}{7} = 2$.", "videoLink": ""}, {"id": "XII-11", "cls": "12", "topic": "Vectors & 3D Geometry", "q": "The direction cosines of a line making equal angles with the positive coordinate axes are:", "opts": ["$\\left(\\frac{1}{3}, \\frac{1}{3}, \\frac{1}{3}\\right)$", "$\\left(\\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}\\right)$", "$\\left(\\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}}\\right)$", "$(1, 1, 1)$"], "ans": 1, "exp": "Since $l = m = n > 0$ and $l^2 + m^2 + n^2 = 1$, we have $3l^2 = 1 \\Rightarrow l = m = n = \\frac{1}{\\sqrt{3}}$.", "videoLink": ""}, {"id": "XII-12", "cls": "12", "topic": "Probability & Assertion-Reason", "q": "If $P(A) = 0.4$, $P(B) = 0.8$ and $P(B \\mid A) = 0.6$, then $P(A \\cap B)$ is:", "opts": ["0.24", "0.48", "0.32", "0.60"], "ans": 0, "exp": "Using conditional probability, $P(A \\cap B) = P(A) \\times P(B \\mid A) = 0.4 \\times 0.6 = 0.24$.", "videoLink": ""}, {"id": "XII-13", "cls": "12", "topic": "Probability & Assertion-Reason", "q": "Assertion (A): The relation $R = \\{(a, a) : a \\in A\\}$ on any non-empty set $A$ is an equivalence relation. Reason (R): $R$ is reflexive, symmetric and transitive.", "opts": ["Both A and R are true, and R is the correct explanation of A.", "Both A and R are true, but R is not the correct explanation of A.", "A is true, but R is false.", "A is false, but R is true."], "ans": 0, "exp": "The identity relation contains $(a,a)$ for every $a \\in A$, so it satisfies reflexivity, symmetry, and transitivity. Hence both A and R are true and R explains A.", "videoLink": ""}];
 
-    // App State
     const state = {
+      activeSection: "tests", // "tests" | "notes" | "videos"
       allQuestions: BUILTIN_QUESTIONS.slice(),
-      syncSource: "builtin", // "live" | "cache" | "builtin"
+      allResources: [],
+      qSyncSource: "builtin", // "live" | "cache" | "builtin"
+      rSyncSource: "empty",   // "live" | "cache" | "empty"
       lastSyncTime: null,
-      activeUrl: DEFAULT_SHEET_CSV_URL,
       selectedClass: "10",
       selectedTopic: "ALL",
-      mode: "practice", // "practice" | "exam"
+      notesType: "ALL",       // "ALL" | "PDF" | "WORKSHEET"
+      notesChapter: "ALL",
+      notesSearch: "",
+      videosChapter: "ALL",
+      videosSearch: "",
+      mode: "practice",       // "practice" | "exam"
       quizQuestions: [],
-      answers: {},       // idx -> 0..3
-      checked: {},       // idx -> true (Practice Mode)
-      marked: {},        // idx -> true
+      answers: {},
+      checked: {},
+      marked: {},
       currentIdx: 0,
       markCorrect: 1,
       markWrong: 0,
@@ -1248,7 +1489,7 @@
     const $ = id => document.getElementById(id);
 
     // =========================================================================
-    // UTILITIES: Toast, Math Rendering, Safe HTML, RFC-4180 CSV Parser
+    // UTILITIES: Safe URLs, YouTube/Drive Helpers, Toast, Math, CSV Parser
     // =========================================================================
     let toastTimer = null;
     function showToast(msg) {
@@ -1256,7 +1497,7 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2900);
     }
 
     function escapeHtml(str) {
@@ -1266,6 +1507,44 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function isSafeHttpUrl(url) {
+      const s = String(url || "").trim();
+      return /^https?:\/\/\S+$/i.test(s);
+    }
+
+    function extractYouTubeId(url) {
+      if (!isSafeHttpUrl(url)) return null;
+      try {
+        const u = new URL(url.trim());
+        const host = u.hostname.replace(/^www\./i, "").toLowerCase();
+        if (host === "youtu.be") {
+          const id = u.pathname.replace(/^\//, "").split("/")[0];
+          return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+        }
+        if (host.endsWith("youtube.com") || host === "youtube-nocookie.com") {
+          const v = u.searchParams.get("v");
+          if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+          const m = u.pathname.match(/\/(?:shorts|embed|live|v)\/([a-zA-Z0-9_-]{11})/);
+          if (m) return m[1];
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function extractDriveFileId(url) {
+      if (!isSafeHttpUrl(url)) return null;
+      try {
+        const u = new URL(url.trim());
+        const host = u.hostname.toLowerCase();
+        if (!host.includes("drive.google.com") && !host.includes("docs.google.com")) return null;
+        const m = u.pathname.match(/\/(?:file|document)\/d\/([a-zA-Z0-9_-]{15,})/);
+        if (m) return m[1];
+        const qid = u.searchParams.get("id");
+        if (qid && /^[a-zA-Z0-9_-]{15,}$/.test(qid)) return qid;
+      } catch (_) {}
+      return null;
     }
 
     function renderMathIn(el) {
@@ -1333,6 +1612,14 @@
       return Object.prototype.hasOwnProperty.call(map, s) ? map[s] : -1;
     }
 
+    function normalizeResType(val) {
+      const s = String(val || "").trim().toUpperCase();
+      if (s.includes("WORK") || s.includes("PYQ") || s.includes("PRACTICE")) return "WORKSHEET";
+      if (s.includes("VID") || s.includes("YOUTUBE") || s.includes("YT") || s.includes("LEC")) return "VIDEO";
+      if (s.includes("PDF") || s.includes("NOTE") || s.includes("FORMULA") || s.includes("SHEET")) return "PDF";
+      return "PDF";
+    }
+
     function isActiveRow(val) {
       const s = String(val ?? "").trim().toUpperCase();
       if (s === "") return true;
@@ -1342,14 +1629,18 @@
     function parseQuestionsFromCSV(csvText) {
       const trimmed = String(csvText || "").trim();
       if (!trimmed || trimmed.startsWith("<") || /<!doctype html|<html/i.test(trimmed.slice(0, 250))) {
-        throw new Error("Received HTML instead of CSV (Sheet may not be shared publicly yet).");
+        throw new Error("Received HTML instead of CSV.");
       }
       const rows = parseCSV(trimmed);
-      if (rows.length < 2) {
-        throw new Error("CSV has no data rows.");
-      }
+      if (rows.length < 2) throw new Error("Questions CSV has no data rows.");
       const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").trim().toLowerCase().replace(/\s+/g, "_"));
-      const idx = name => headers.indexOf(name);
+      const idx = (...names) => {
+        for (const n of names) {
+          const i = headers.indexOf(n);
+          if (i !== -1) return i;
+        }
+        return -1;
+      };
       const qIdx = idx("question");
       const aIdx = idx("option_a");
       const bIdx = idx("option_b");
@@ -1357,13 +1648,14 @@
       const dIdx = idx("option_d");
       const ansIdx = idx("answer");
       if (qIdx === -1 || aIdx === -1 || ansIdx === -1) {
-        throw new Error("Missing required headers (Question, Option_A, Answer).");
+        throw new Error("Missing required Questions headers.");
       }
       const idIdx = idx("id");
       const clsIdx = idx("class");
-      const topicIdx = idx("test_name") !== -1 ? idx("test_name") : idx("topic");
-      const expIdx = idx("explanation");
+      const topicIdx = idx("test_name", "topic", "chapter");
+      const expIdx = idx("explanation", "solution");
       const actIdx = idx("active");
+      const vidIdx = idx("video_link", "videolink", "video_url", "solution_video", "video");
 
       const parsed = [];
       for (let r = 1; r < rows.length; r++) {
@@ -1379,6 +1671,7 @@
         ];
         const ans = normalizeAns(cols[ansIdx]);
         if (!cls || !q || !opts[0] || !opts[1] || ans < 0) continue;
+        const rawVid = vidIdx !== -1 ? String(cols[vidIdx] || "").trim() : "";
         parsed.push({
           id: String((idIdx !== -1 && cols[idIdx]) ? cols[idIdx] : `Q-${r}`).trim(),
           cls,
@@ -1386,58 +1679,114 @@
           q,
           opts,
           ans,
-          exp: String((expIdx !== -1 && cols[expIdx]) ? cols[expIdx] : "Refer to NCERT / class notes for the step-by-step solution.").trim()
+          exp: String((expIdx !== -1 && cols[expIdx]) ? cols[expIdx] : "Refer to NCERT / class notes for the step-by-step solution.").trim(),
+          videoLink: isSafeHttpUrl(rawVid) ? rawVid : ""
         });
       }
-      if (parsed.length === 0) {
-        throw new Error("No valid active questions found in CSV.");
+      if (parsed.length === 0) throw new Error("No valid active questions found.");
+      return parsed;
+    }
+
+    function parseResourcesFromCSV(csvText) {
+      const trimmed = String(csvText || "").trim();
+      if (!trimmed || trimmed.startsWith("<") || /<!doctype html|<html/i.test(trimmed.slice(0, 250))) {
+        throw new Error("Received HTML instead of Resources CSV.");
+      }
+      const rows = parseCSV(trimmed);
+      if (rows.length < 1) throw new Error("Resources CSV empty.");
+      const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").trim().toLowerCase().replace(/\s+/g, "_"));
+      const idx = (...names) => {
+        for (const n of names) {
+          const i = headers.indexOf(n);
+          if (i !== -1) return i;
+        }
+        return -1;
+      };
+      const titleIdx = idx("title", "name");
+      const linkIdx = idx("link", "url");
+      if (titleIdx === -1 || linkIdx === -1) {
+        throw new Error("Resources tab headers not found.");
+      }
+      const idIdx = idx("id");
+      const clsIdx = idx("class");
+      const chapIdx = idx("chapter", "topic", "test_name");
+      const typeIdx = idx("type", "category");
+      const actIdx = idx("active");
+
+      const parsed = [];
+      for (let r = 1; r < rows.length; r++) {
+        const cols = rows[r];
+        if (!isActiveRow(actIdx !== -1 ? cols[actIdx] : "YES")) continue;
+        const cls = normalizeClass(clsIdx !== -1 ? cols[clsIdx] : "10");
+        const title = String(cols[titleIdx] || "").trim();
+        const link = String(cols[linkIdx] || "").trim();
+        if (!cls || !title || !isSafeHttpUrl(link)) continue;
+        parsed.push({
+          id: String((idIdx !== -1 && cols[idIdx]) ? cols[idIdx] : `R-${r}`).trim(),
+          cls,
+          chapter: String((chapIdx !== -1 && cols[chapIdx]) ? cols[chapIdx] : "General").trim(),
+          type: normalizeResType(typeIdx !== -1 ? cols[typeIdx] : "PDF"),
+          title,
+          link
+        });
       }
       return parsed;
     }
 
     // =========================================================================
-    // LIVE GOOGLE SHEET SYNC
+    // NAVIGATION SWITCHING (Tests <-> Notes & PDFs <-> Videos)
     // =========================================================================
-    function getConfiguredCsvUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const urlParam = params.get("sheet");
-      if (urlParam && /^https?:\/\//i.test(urlParam)) return urlParam.trim();
-      const saved = localStorage.getItem(STORAGE_KEYS.customUrl);
-      if (saved && /^https?:\/\//i.test(saved)) return saved.trim();
+    function switchSection(section) {
+      if (state.quizActive) {
+        if (!confirm("A test is currently in progress. Exit the test and switch section?")) return;
+        clearInterval(state.timerInterval);
+        state.quizActive = false;
+      }
+      state.activeSection = section;
+      $("homeScreen").classList.toggle("hidden", section !== "tests");
+      $("notesScreen").classList.toggle("hidden", section !== "notes");
+      $("videosScreen").classList.toggle("hidden", section !== "videos");
+      $("quizScreen").classList.add("hidden");
+      $("resultScreen").classList.add("hidden");
+      $("bottomNav").classList.remove("hidden-in-quiz");
+
+      document.querySelectorAll(".nav-btn, .bnav-btn[data-section]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.section === section);
+      });
+
+      if (section === "tests") renderHome();
+      else if (section === "notes") renderNotes();
+      else if (section === "videos") renderVideos();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateNavCounts() {
+      $("navCountTests").textContent = String(state.allQuestions.length);
+      const notesTotal = state.allResources.filter(r => r.type === "PDF" || r.type === "WORKSHEET").length;
+      const vidTotal = state.allResources.filter(r => r.type === "VIDEO").length;
+      $("navCountNotes").textContent = String(notesTotal);
+      $("navCountVideos").textContent = String(vidTotal);
+      $("quickNotesMeta").textContent = notesTotal > 0 ? `${notesTotal} PDF notes & worksheets ready` : "Add PDFs & worksheets in Sheet";
+      $("quickVideosMeta").textContent = vidTotal > 0 ? `${vidTotal} YouTube video lectures ready` : "Add YouTube links in Sheet";
+    }
+
+    // =========================================================================
+    // LIVE GOOGLE SHEET SYNC (Questions + Resources)
+    // =========================================================================
+    function getConfiguredQUrl() {
+      const p = new URLSearchParams(window.location.search).get("sheet");
+      if (p && isSafeHttpUrl(p)) return p.trim();
+      const s = localStorage.getItem(STORAGE_KEYS.customQUrl);
+      if (s && isSafeHttpUrl(s)) return s.trim();
       return DEFAULT_SHEET_CSV_URL;
     }
 
-    function updateSyncUI(status, message) {
-      const pill = $("syncPill");
-      const text = $("syncText");
-      const banner = $("syncBanner");
-      pill.className = "sync-pill " + status;
-      text.textContent = message;
-      if (status === "live") {
-        banner.classList.add("hidden");
-      } else if (status === "fallback") {
-        banner.classList.remove("hidden");
-      }
-      updateTeacherStatusBox();
-    }
-
-    function updateTeacherStatusBox() {
-      const box = $("teacherStatusDetails");
-      if (!box) return;
-      const c10 = state.allQuestions.filter(q => q.cls === "10").length;
-      const c12 = state.allQuestions.filter(q => q.cls === "12").length;
-      const sourceLabel = state.syncSource === "live"
-        ? "Live Google Sheet (Connected)"
-        : state.syncSource === "cache"
-          ? "Offline Cache (Last synced Sheet)"
-          : "Built-in Starter Bank (Sheet not public yet)";
-      const timeLabel = state.lastSyncTime
-        ? new Date(state.lastSyncTime).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
-        : "Not yet synced";
-      box.innerHTML =
-        `<div><b>Source:</b> ${escapeHtml(sourceLabel)}</div>` +
-        `<div><b>Loaded Questions:</b> ${state.allQuestions.length} total (Class X: ${c10}, Class XII: ${c12})</div>` +
-        `<div><b>Last Synced:</b> ${escapeHtml(timeLabel)}</div>`;
+    function getConfiguredRUrl() {
+      const p = new URLSearchParams(window.location.search).get("resources");
+      if (p && isSafeHttpUrl(p)) return p.trim();
+      const s = localStorage.getItem(STORAGE_KEYS.customRUrl);
+      if (s && isSafeHttpUrl(s)) return s.trim();
+      return DEFAULT_RESOURCES_CSV_URL;
     }
 
     async function fetchUrlCSV(url) {
@@ -1454,73 +1803,176 @@
       }
     }
 
-    async function syncFromSheet(manual = false) {
-      const targetUrl = getConfiguredCsvUrl();
-      state.activeUrl = targetUrl;
-      updateSyncUI("syncing", "Syncing...");
-      const candidates = [targetUrl];
-      if (targetUrl === DEFAULT_SHEET_CSV_URL && FALLBACK_SHEET_CSV_URL !== targetUrl) {
-        candidates.push(FALLBACK_SHEET_CSV_URL);
+    function updateSyncUI() {
+      const pill = $("syncPill");
+      const text = $("syncText");
+      const banner = $("syncBanner");
+      if (state.qSyncSource === "live") {
+        pill.className = "sync-pill live";
+        text.textContent = `Live • ${state.allQuestions.length}Q / ${state.allResources.length}R`;
+        banner.classList.add("hidden");
+      } else if (state.qSyncSource === "cache") {
+        pill.className = "sync-pill fallback";
+        text.textContent = `Cached • ${state.allQuestions.length} Qs`;
+        banner.classList.add("hidden");
+      } else {
+        pill.className = "sync-pill fallback";
+        text.textContent = `Built-in • ${state.allQuestions.length} Qs`;
+        banner.classList.remove("hidden");
       }
-      let loaded = null;
-      let lastErr = null;
-      for (const u of candidates) {
+      updateNavCounts();
+      updateTeacherStatusBox();
+    }
+
+    function updateTeacherStatusBox() {
+      const box = $("teacherStatusDetails");
+      if (!box) return;
+      const c10 = state.allQuestions.filter(q => q.cls === "10").length;
+      const c12 = state.allQuestions.filter(q => q.cls === "12").length;
+      const nCount = state.allResources.filter(r => r.type !== "VIDEO").length;
+      const vCount = state.allResources.filter(r => r.type === "VIDEO").length;
+      const qLabel = state.qSyncSource === "live" ? "Live Sheet" : state.qSyncSource === "cache" ? "Offline Cache" : "Built-in Starter Bank";
+      const rLabel = state.rSyncSource === "live" ? "Live Resources Tab" : state.rSyncSource === "cache" ? "Offline Cache" : "Not synced / Tab pending";
+      const timeLabel = state.lastSyncTime
+        ? new Date(state.lastSyncTime).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
+        : "Not yet synced";
+      box.innerHTML =
+        `<div><b>Questions:</b> ${escapeHtml(qLabel)} &mdash; ${state.allQuestions.length} Qs (X: ${c10}, XII: ${c12})</div>` +
+        `<div><b>Resources:</b> ${escapeHtml(rLabel)} &mdash; ${nCount} PDFs/Worksheets, ${vCount} Videos</div>` +
+        `<div><b>Last Synced:</b> ${escapeHtml(timeLabel)}</div>`;
+    }
+
+    async function syncAllFromSheet(manual = false) {
+      $("syncPill").className = "sync-pill syncing";
+      $("syncText").textContent = "Syncing...";
+
+      const qUrl = getConfiguredQUrl();
+      const qCandidates = qUrl === DEFAULT_SHEET_CSV_URL ? [qUrl, FALLBACK_SHEET_CSV_URL] : [qUrl];
+      let qLoaded = null;
+      for (const u of qCandidates) {
         try {
-          const csvText = await fetchUrlCSV(u);
-          loaded = parseQuestionsFromCSV(csvText);
-          state.activeUrl = u;
+          const text = await fetchUrlCSV(u);
+          qLoaded = parseQuestionsFromCSV(text);
           break;
-        } catch (err) {
-          lastErr = err;
-        }
+        } catch (_) {}
       }
-      if (loaded) {
-        state.allQuestions = loaded;
-        state.syncSource = "live";
+
+      const rUrl = getConfiguredRUrl();
+      let rLoaded = null;
+      try {
+        const text = await fetchUrlCSV(rUrl);
+        rLoaded = parseResourcesFromCSV(text);
+      } catch (_) {}
+
+      if (qLoaded) {
+        state.allQuestions = qLoaded;
+        state.qSyncSource = "live";
         state.lastSyncTime = Date.now();
         try {
-          localStorage.setItem(STORAGE_KEYS.cachedQs, JSON.stringify(loaded));
-          localStorage.setItem(STORAGE_KEYS.cachedMeta, JSON.stringify({ time: state.lastSyncTime, url: state.activeUrl }));
+          localStorage.setItem(STORAGE_KEYS.cachedQs, JSON.stringify(qLoaded));
+          localStorage.setItem(STORAGE_KEYS.cachedMeta, JSON.stringify({ time: state.lastSyncTime }));
         } catch (_) {}
-        updateSyncUI("live", `Live Sheet • ${loaded.length} Qs`);
-        if (manual) showToast(`Synced ${loaded.length} questions from Google Sheet!`);
       } else {
-        // Fallback to cached sheet if available, else built-in
+        let usedCache = false;
         try {
           const cached = JSON.parse(localStorage.getItem(STORAGE_KEYS.cachedQs) || "null");
           const meta = JSON.parse(localStorage.getItem(STORAGE_KEYS.cachedMeta) || "null");
           if (Array.isArray(cached) && cached.length > 0) {
             state.allQuestions = cached;
-            state.syncSource = "cache";
+            state.qSyncSource = "cache";
             state.lastSyncTime = meta?.time || null;
-            updateSyncUI("fallback", `Cached • ${cached.length} Qs`);
-            if (manual) showToast("Offline/restricted — showing last cached Sheet questions.");
-            renderHome();
-            return;
+            usedCache = true;
           }
         } catch (_) {}
-        state.allQuestions = BUILTIN_QUESTIONS.slice();
-        state.syncSource = "builtin";
-        updateSyncUI("fallback", `Built-in • ${state.allQuestions.length} Qs`);
-        if (manual) {
+        if (!usedCache) {
+          state.allQuestions = BUILTIN_QUESTIONS.slice();
+          state.qSyncSource = "builtin";
+        }
+      }
+
+      if (rLoaded !== null) {
+        state.allResources = rLoaded;
+        state.rSyncSource = "live";
+        state.lastSyncTime = Date.now();
+        try { localStorage.setItem(STORAGE_KEYS.cachedRes, JSON.stringify(rLoaded)); } catch (_) {}
+      } else {
+        try {
+          const cachedR = JSON.parse(localStorage.getItem(STORAGE_KEYS.cachedRes) || "null");
+          if (Array.isArray(cachedR)) {
+            state.allResources = cachedR;
+            state.rSyncSource = cachedR.length ? "cache" : "empty";
+          }
+        } catch (_) {}
+      }
+
+      updateSyncUI();
+      if (state.activeSection === "tests" && !state.quizActive) renderHome();
+      else if (state.activeSection === "notes") renderNotes();
+      else if (state.activeSection === "videos") renderVideos();
+
+      if (manual) {
+        if (qLoaded || rLoaded !== null) {
+          showToast(`Synced ${state.allQuestions.length} Qs & ${state.allResources.length} Resources!`);
+        } else {
           showToast("Sheet not reachable. Check Share → Anyone with the link (Viewer).");
         }
-        console.warn("Google Sheet sync skipped:", lastErr?.message || lastErr);
       }
-      renderHome();
     }
 
     // =========================================================================
-    // HOME SCREEN
+    // MEDIA MODAL (Video Player + PDF Viewer)
     // =========================================================================
-    function getClassQuestions(cls) {
-      return state.allQuestions.filter(q => q.cls === cls);
+    function openVideoModal(title, url) {
+      if (!isSafeHttpUrl(url)) return;
+      const ytId = extractYouTubeId(url);
+      if (!ytId) {
+        window.open(url, "_blank", "noopener,noreferrer");
+        return;
+      }
+      $("mediaModalTitle").textContent = title || "Video Lecture";
+      const wrap = $("mediaModalFrameWrap");
+      wrap.className = "iframe-wrap";
+      wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1" title="${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      $("mediaModalHint").textContent = "If the video does not play inside the popup, tap Watch on YouTube.";
+      $("mediaDownloadBtn").classList.add("hidden");
+      $("mediaOpenExternal").href = url;
+      $("mediaOpenExternal").textContent = "Watch on YouTube \u2197";
+      $("mediaModal").classList.remove("hidden");
     }
 
+    function openPdfModal(title, url) {
+      if (!isSafeHttpUrl(url)) return;
+      const fileId = extractDriveFileId(url);
+      if (!fileId) {
+        window.open(url, "_blank", "noopener,noreferrer");
+        return;
+      }
+      $("mediaModalTitle").textContent = title || "PDF Viewer";
+      const wrap = $("mediaModalFrameWrap");
+      wrap.className = "iframe-wrap pdf-frame";
+      wrap.innerHTML = `<iframe src="https://drive.google.com/file/d/${fileId}/preview" title="${escapeHtml(title)}" allow="autoplay"></iframe>`;
+      $("mediaModalHint").textContent = "Ensure Drive PDF permission is Anyone with the link (Viewer).";
+      const dl = $("mediaDownloadBtn");
+      dl.href = `https://drive.google.com/uc?export=download&id=${fileId}`;
+      dl.textContent = "Download PDF";
+      dl.classList.remove("hidden");
+      $("mediaOpenExternal").href = url;
+      $("mediaOpenExternal").textContent = "Open in Drive \u2197";
+      $("mediaModal").classList.remove("hidden");
+    }
+
+    function closeMediaModal() {
+      $("mediaModal").classList.add("hidden");
+      $("mediaModalFrameWrap").innerHTML = "";
+    }
+
+    // =========================================================================
+    // SECTION 1: TESTS HOME SCREEN
+    // =========================================================================
+    function getClassQuestions(cls) { return state.allQuestions.filter(q => q.cls === cls); }
     function getFilteredQuestions() {
       const list = getClassQuestions(state.selectedClass);
-      if (state.selectedTopic === "ALL") return list;
-      return list.filter(q => q.topic === state.selectedTopic);
+      return state.selectedTopic === "ALL" ? list : list.filter(q => q.topic === state.selectedTopic);
     }
 
     function renderHome() {
@@ -1536,10 +1988,7 @@
       const classQs = getClassQuestions(state.selectedClass);
       const topicCounts = new Map();
       classQs.forEach(q => topicCounts.set(q.topic, (topicCounts.get(q.topic) || 0) + 1));
-
-      if (state.selectedTopic !== "ALL" && !topicCounts.has(state.selectedTopic)) {
-        state.selectedTopic = "ALL";
-      }
+      if (state.selectedTopic !== "ALL" && !topicCounts.has(state.selectedTopic)) state.selectedTopic = "ALL";
 
       const pillWrap = $("topicPills");
       pillWrap.innerHTML = "";
@@ -1548,10 +1997,7 @@
         b.type = "button";
         b.className = "topic-pill" + (state.selectedTopic === val ? " active" : "");
         b.innerHTML = `${escapeHtml(label)} <span class="count">${cnt}</span>`;
-        b.onclick = () => {
-          state.selectedTopic = val;
-          renderHome();
-        };
+        b.onclick = () => { state.selectedTopic = val; renderHome(); };
         pillWrap.appendChild(b);
       };
       addPill("ALL", "All Topics", classQs.length);
@@ -1561,13 +2007,11 @@
       $("selectedSetBadge").textContent = `${filtered.length} Qs`;
       $("btnStartTest").disabled = filtered.length === 0;
 
-      // Mode cards
       document.querySelectorAll(".mode-card").forEach(card => {
         card.classList.toggle("active", card.dataset.mode === state.mode);
       });
       $("timerSettingWrap").classList.toggle("hidden", state.mode !== "exam");
 
-      // Populate timer options proportional to question count
       const sel = $("timerMinutes");
       const defaultMin = Math.max(5, Math.ceil(filtered.length * 1.5));
       const presets = Array.from(new Set([
@@ -1608,28 +2052,202 @@
     }
 
     // =========================================================================
+    // SECTION 2: PDF NOTES & WORKSHEETS
+    // =========================================================================
+    function renderNotes() {
+      const notesAll = state.allResources.filter(r => r.type === "PDF" || r.type === "WORKSHEET");
+      const n10 = notesAll.filter(r => r.cls === "10").length;
+      const n12 = notesAll.filter(r => r.cls === "12").length;
+      $("notesCount10").textContent = `${n10} PDFs / Sheets`;
+      $("notesCount12").textContent = `${n12} PDFs / Sheets`;
+
+      document.querySelectorAll(".class-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cls === state.selectedClass);
+      });
+      document.querySelectorAll("#notesTypePills .topic-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.ntype === state.notesType);
+      });
+
+      const classNotes = notesAll.filter(r => r.cls === state.selectedClass);
+      const chapCounts = new Map();
+      classNotes.forEach(r => chapCounts.set(r.chapter, (chapCounts.get(r.chapter) || 0) + 1));
+      if (state.notesChapter !== "ALL" && !chapCounts.has(state.notesChapter)) state.notesChapter = "ALL";
+
+      const chapWrap = $("notesChapterPills");
+      chapWrap.innerHTML = "";
+      if (chapCounts.size > 0) {
+        const addP = (val, lbl, cnt) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "topic-pill" + (state.notesChapter === val ? " active" : "");
+          b.innerHTML = `${escapeHtml(lbl)} <span class="count">${cnt}</span>`;
+          b.onclick = () => { state.notesChapter = val; renderNotes(); };
+          chapWrap.appendChild(b);
+        };
+        addP("ALL", "All Chapters", classNotes.length);
+        chapCounts.forEach((cnt, ch) => addP(ch, ch, cnt));
+      }
+
+      const q = state.notesSearch.trim().toLowerCase();
+      const filtered = classNotes.filter(r => {
+        if (state.notesType !== "ALL" && r.type !== state.notesType) return false;
+        if (state.notesChapter !== "ALL" && r.chapter !== state.notesChapter) return false;
+        if (q && !`${r.title} ${r.chapter}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const container = $("notesList");
+      if (filtered.length === 0) {
+        container.className = "";
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:2rem;">&#128196;</div>
+            <h3>No Class ${state.selectedClass === "10" ? "X" : "XII"} PDF Notes or Worksheets Published Yet</h3>
+            <p>Upload your PDF to Google Drive (<b>Anyone with the link &rarr; Viewer</b>), add a row in the <b>Resources</b> tab of your Google Sheet with <code>Active = YES</code>, and tap <b>Sync</b>.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="btnEmptyAddNote">Open Teacher / Sheet Panel</button>
+          </div>
+        `;
+        const b = $("btnEmptyAddNote");
+        if (b) b.onclick = () => openTeacherModal("rbuilder");
+        return;
+      }
+
+      container.className = "res-grid";
+      container.innerHTML = filtered.map((r, i) => {
+        const isWs = r.type === "WORKSHEET";
+        const fileId = extractDriveFileId(r.link);
+        const dlUrl = fileId ? `https://drive.google.com/uc?export=download&id=${fileId}` : r.link;
+        return `
+          <div class="res-card">
+            <div class="res-body">
+              <div class="res-badges">
+                <span class="type-badge ${isWs ? "worksheet" : "pdf"}">${isWs ? "Worksheet" : "PDF Notes"}</span>
+                <span class="chap-badge">${escapeHtml(r.chapter)}</span>
+              </div>
+              <h3 class="res-title">${escapeHtml(r.title)}</h3>
+              <div class="res-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-pdf-idx="${i}">${fileId ? "Preview PDF" : "Open PDF"}</button>
+                <a class="btn btn-secondary btn-sm" href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener noreferrer">${fileId ? "Download" : "Open Link &#8599;"}</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-pdf-idx]").forEach(btn => {
+        btn.onclick = () => {
+          const item = filtered[Number(btn.dataset.pdfIdx)];
+          openPdfModal(item.title, item.link);
+        };
+      });
+    }
+
+    // =========================================================================
+    // SECTION 3: YOUTUBE VIDEO LECTURES
+    // =========================================================================
+    function renderVideos() {
+      const vidsAll = state.allResources.filter(r => r.type === "VIDEO");
+      const v10 = vidsAll.filter(r => r.cls === "10").length;
+      const v12 = vidsAll.filter(r => r.cls === "12").length;
+      $("videosCount10").textContent = `${v10} Videos`;
+      $("videosCount12").textContent = `${v12} Videos`;
+
+      document.querySelectorAll(".class-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cls === state.selectedClass);
+      });
+
+      const classVids = vidsAll.filter(r => r.cls === state.selectedClass);
+      const chapCounts = new Map();
+      classVids.forEach(r => chapCounts.set(r.chapter, (chapCounts.get(r.chapter) || 0) + 1));
+      if (state.videosChapter !== "ALL" && !chapCounts.has(state.videosChapter)) state.videosChapter = "ALL";
+
+      const chapWrap = $("videosChapterPills");
+      chapWrap.innerHTML = "";
+      if (chapCounts.size > 0) {
+        const addP = (val, lbl, cnt) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "topic-pill" + (state.videosChapter === val ? " active" : "");
+          b.innerHTML = `${escapeHtml(lbl)} <span class="count">${cnt}</span>`;
+          b.onclick = () => { state.videosChapter = val; renderVideos(); };
+          chapWrap.appendChild(b);
+        };
+        addP("ALL", "All Chapters", classVids.length);
+        chapCounts.forEach((cnt, ch) => addP(ch, ch, cnt));
+      }
+
+      const q = state.videosSearch.trim().toLowerCase();
+      const filtered = classVids.filter(r => {
+        if (state.videosChapter !== "ALL" && r.chapter !== state.videosChapter) return false;
+        if (q && !`${r.title} ${r.chapter}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const container = $("videosList");
+      if (filtered.length === 0) {
+        container.className = "";
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:2rem;">&#9654;&#65039;</div>
+            <h3>No Class ${state.selectedClass === "10" ? "X" : "XII"} Video Lectures Published Yet</h3>
+            <p>Add your <b>LearnwithAakashVerma</b> YouTube lecture links in the <b>Resources</b> tab of your Google Sheet with <code>Type = Video</code> and <code>Active = YES</code>, then tap <b>Sync</b>.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="btnEmptyAddVid">Open Teacher / Sheet Panel</button>
+          </div>
+        `;
+        const b = $("btnEmptyAddVid");
+        if (b) b.onclick = () => openTeacherModal("rbuilder");
+        return;
+      }
+
+      container.className = "res-grid";
+      container.innerHTML = filtered.map((r, i) => {
+        const ytId = extractYouTubeId(r.link);
+        const thumb = ytId
+          ? `<img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="${escapeHtml(r.title)}" loading="lazy" /><div class="vid-play-overlay"><div class="vid-play-circle">&#9654;</div></div>`
+          : `<div class="vid-placeholder-thumb"><span style="font-size:1.7rem;">&#9654;</span><span>Open Video / Playlist</span></div>`;
+        return `
+          <div class="res-card">
+            <div class="vid-thumb-wrap" data-vid-idx="${i}">${thumb}</div>
+            <div class="res-body">
+              <div class="res-badges">
+                <span class="type-badge video">YouTube Video</span>
+                <span class="chap-badge">${escapeHtml(r.chapter)}</span>
+              </div>
+              <h3 class="res-title">${escapeHtml(r.title)}</h3>
+              <div class="res-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-vid-idx="${i}">${ytId ? "Play Here" : "Open Video"}</button>
+                <a class="btn btn-secondary btn-sm" href="${escapeHtml(r.link)}" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-vid-idx]").forEach(el => {
+        el.onclick = () => {
+          const item = filtered[Number(el.dataset.vidIdx)];
+          openVideoModal(item.title, item.link);
+        };
+      });
+    }
+
+    // =========================================================================
     // QUIZ ENGINE
     // =========================================================================
     function formatMMSS(sec) {
       const s = Math.max(0, Math.floor(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
     function formatDuration(sec) {
       const s = Math.max(0, Math.round(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
+      const m = Math.floor(s / 60), r = s % 60;
       return m > 0 ? `${m}m ${r}s` : `${r}s`;
     }
 
     function startTest() {
       let qs = getFilteredQuestions().slice();
-      if (qs.length === 0) {
-        showToast("No questions in this selection.");
-        return;
-      }
+      if (qs.length === 0) { showToast("No questions in this selection."); return; }
       if ($("shuffleToggle").checked) {
         for (let i = qs.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
@@ -1657,8 +2275,7 @@
         const mins = Number($("timerMinutes").value) || Math.max(5, Math.ceil(qs.length * 1.5));
         state.timerTotalSeconds = mins * 60;
         state.timerSeconds = state.timerTotalSeconds;
-        $("hudTimer").classList.remove("hidden");
-        $("hudTimer").classList.remove("timer-warn");
+        $("hudTimer").classList.remove("hidden", "timer-warn");
         $("hudTimer").textContent = formatMMSS(state.timerSeconds);
         state.timerInterval = setInterval(() => {
           state.timerSeconds -= 1;
@@ -1679,8 +2296,11 @@
       $("paletteCard").classList.add("hidden");
 
       $("homeScreen").classList.add("hidden");
+      $("notesScreen").classList.add("hidden");
+      $("videosScreen").classList.add("hidden");
       $("resultScreen").classList.add("hidden");
       $("quizScreen").classList.remove("hidden");
+      $("bottomNav").classList.add("hidden-in-quiz");
       window.scrollTo({ top: 0, behavior: "smooth" });
       renderQuestion();
     }
@@ -1699,10 +2319,7 @@
       }).join("");
       $("palSummary").textContent = `${ansCount} / ${state.quizQuestions.length} answered`;
       grid.querySelectorAll("[data-pidx]").forEach(btn => {
-        btn.onclick = () => {
-          state.currentIdx = Number(btn.dataset.pidx);
-          renderQuestion();
-        };
+        btn.onclick = () => { state.currentIdx = Number(btn.dataset.pidx); renderQuestion(); };
       });
     }
 
@@ -1731,9 +2348,7 @@
         if (isChecked) {
           if (oi === item.ans) classes.push("correct");
           else if (userAns === oi && oi !== item.ans) classes.push("wrong");
-        } else if (userAns === oi) {
-          classes.push("selected");
-        }
+        } else if (userAns === oi) classes.push("selected");
         return `
           <button type="button" class="${classes.join(" ")}" data-oi="${oi}">
             <span class="opt-key">${letters[oi]}</span>
@@ -1754,7 +2369,12 @@
       if (isChecked) {
         const correct = userAns === item.ans;
         expBox.className = "exp-box" + (correct ? "" : " wrong-exp");
-        expBox.innerHTML = `<strong>${correct ? "Correct Answer!" : `Incorrect — Correct Option is ${letters[item.ans]}`}</strong>${escapeHtml(item.exp)}`;
+        const vidBtn = item.videoLink && isSafeHttpUrl(item.videoLink)
+          ? `<div style="margin-top:8px;"><button type="button" class="btn btn-outline-red btn-sm" id="btnPracticeVidSol">&#9654;&#65039; Watch Video Solution</button></div>`
+          : "";
+        expBox.innerHTML = `<strong>${correct ? "Correct Answer!" : `Incorrect — Correct Option is ${letters[item.ans]}`}</strong>${escapeHtml(item.exp)}${vidBtn}`;
+        const vb = $("btnPracticeVidSol");
+        if (vb) vb.onclick = () => openVideoModal(`Video Solution — Q${i + 1}`, item.videoLink);
       } else {
         expBox.className = "exp-box hidden";
         expBox.innerHTML = "";
@@ -1764,7 +2384,7 @@
       $("btnClear").classList.toggle("hidden", isChecked);
       $("btnMark").textContent = state.marked[i] ? "Unmark Review" : "Mark Review";
       $("btnPrev").disabled = i === 0;
-      $("btnNext").textContent = i === total - 1 ? "Review & Submit" : "Next →";
+      $("btnNext").textContent = i === total - 1 ? "Review & Submit" : "Next \u2192";
 
       renderPalette();
       renderMathIn($("quizScreen"));
@@ -1786,6 +2406,7 @@
       clearInterval(state.timerInterval);
       state.quizActive = false;
       $("submitModal").classList.add("hidden");
+      $("bottomNav").classList.remove("hidden-in-quiz");
 
       const elapsed = state.mode === "exam" && auto
         ? state.timerTotalSeconds
@@ -1810,23 +2431,12 @@
       const student = $("studentName").value.trim();
 
       state.lastResult = {
-        cls: state.selectedClass,
-        clsLabel,
-        topic: topicLabel,
-        modeLabel,
-        student,
-        score: rawScore,
-        maxScore,
-        correct,
-        wrong,
-        skip,
-        acc,
-        elapsed,
+        cls: state.selectedClass, clsLabel, topic: topicLabel, modeLabel, student,
+        score: rawScore, maxScore, correct, wrong, skip, acc, elapsed,
         tabSwitches: state.tabSwitches,
         date: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
       };
 
-      // Save to history
       try {
         const hist = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || "[]");
         hist.unshift(state.lastResult);
@@ -1835,9 +2445,7 @@
 
       $("resMeta").textContent = `${clsLabel} Maths • ${topicLabel} • ${modeLabel}`;
       $("resScoreBig").textContent = `${rawScore} / ${maxScore}`;
-      $("resStudentLine").textContent = student
-        ? `${student} • ${state.lastResult.date}`
-        : state.lastResult.date;
+      $("resStudentLine").textContent = student ? `${student} • ${state.lastResult.date}` : state.lastResult.date;
       $("statAcc").textContent = `${acc}%`;
       $("statCorrect").textContent = String(correct);
       $("statWrong").textContent = String(wrong);
@@ -1873,6 +2481,9 @@
           : status === "wrong"
             ? `<span style="color:var(--crimson);">&#10007; Incorrect</span>`
             : `<span style="color:var(--ink-subtle);">&#8212; Skipped</span>`;
+        const vidBtn = q.videoLink && isSafeHttpUrl(q.videoLink)
+          ? `<div class="no-print" style="margin-top:8px;"><button type="button" class="btn btn-outline-red btn-sm" data-rev-vid="${i}">&#9654;&#65039; Watch Video Solution</button></div>`
+          : "";
         return `
           <div class="review-item r-${status}">
             <div style="font-size:0.78rem; font-weight:700; color:var(--ink-subtle); margin-bottom:4px;">Q${i + 1} &bull; ${escapeHtml(q.topic)} &bull; ${badge}</div>
@@ -1881,19 +2492,27 @@
               <span>Your Answer: <b>${a !== undefined ? letters[a] + " (" + escapeHtml(q.opts[a]) + ")" : "Not attempted"}</b></span>
               <span style="color:var(--green);">Correct: <b>${letters[q.ans]} (${escapeHtml(q.opts[q.ans])})</b></span>
             </div>
-            <div class="review-exp"><b>Solution:</b> ${escapeHtml(q.exp)}</div>
+            <div class="review-exp"><b>Solution:</b> ${escapeHtml(q.exp)}${vidBtn}</div>
           </div>
         `;
       }).join("");
 
+      $("reviewList").querySelectorAll("[data-rev-vid]").forEach(btn => {
+        btn.onclick = () => {
+          const qi = Number(btn.dataset.revVid);
+          openVideoModal(`Video Solution — Q${qi + 1}`, state.quizQuestions[qi].videoLink);
+        };
+      });
+
       renderMathIn($("reviewList"));
     }
 
+    // =========================================================================
+    // CLIPBOARD & TEACHER PANEL BUILDERS
+    // =========================================================================
     function copyText(text, okMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast(okMsg))
-          .catch(() => fallbackCopy(text, okMsg));
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
       } else {
         fallbackCopy(text, okMsg);
       }
@@ -1901,28 +2520,31 @@
 
     function fallbackCopy(text, okMsg) {
       const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast(okMsg);
-      } catch (_) {
-        showToast("Copy blocked by browser — please select and copy manually.");
-      }
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand("copy"); showToast(okMsg); }
+      catch (_) { showToast("Copy blocked — please select and copy manually."); }
       document.body.removeChild(ta);
     }
 
-    // =========================================================================
-    // TEACHER PANEL & MOBILE ROW BUILDER
-    // =========================================================================
+    function csvEscape(v) {
+      const s = String(v ?? "").replace(/\r?\n/g, " ");
+      return /[",]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    function openTeacherModal(tab = "qbuilder") {
+      updateTeacherStatusBox();
+      document.querySelectorAll(".modal-tab").forEach(b => b.classList.toggle("active", b.dataset.mtab === tab));
+      $("mtabQBuilder").classList.toggle("hidden", tab !== "qbuilder");
+      $("mtabRBuilder").classList.toggle("hidden", tab !== "rbuilder");
+      $("teacherModal").classList.remove("hidden");
+    }
+
     function updateBuilderPreview() {
       const q = $("tbQ").value.trim();
       const opts = [$("tbA").value.trim(), $("tbB").value.trim(), $("tbC").value.trim(), $("tbD").value.trim()];
       const exp = $("tbExp").value.trim();
+      const vid = $("tbVideo").value.trim();
       if (!q && !opts.some(Boolean) && !exp) {
         $("tbPreview").textContent = "Live KaTeX preview will appear here as you type...";
         return;
@@ -1933,11 +2555,12 @@
         `<div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:0.86rem; margin-bottom:6px;">` +
         opts.map((o, idx) => `<div><b>${letters[idx]}:</b> ${escapeHtml(o || "-")}</div>`).join("") +
         `</div>` +
-        (exp ? `<div style="font-size:0.84rem; color:var(--green);"><b>Sol:</b> ${escapeHtml(exp)}</div>` : "");
+        (exp ? `<div style="font-size:0.84rem; color:var(--green);"><b>Sol:</b> ${escapeHtml(exp)}</div>` : "") +
+        (vid ? `<div style="font-size:0.8rem; color:var(--blue); margin-top:4px;"><b>Video:</b> ${escapeHtml(vid)}</div>` : "");
       renderMathIn($("tbPreview"));
     }
 
-    function getBuilderFields() {
+    function getQBuilderFields() {
       return [
         $("tbId").value.trim() || `${$("tbClass").value === "10" ? "X" : "XII"}-${Math.floor(100 + Math.random()*899)}`,
         $("tbClass").value,
@@ -1949,14 +2572,44 @@
         $("tbD").value.trim(),
         $("tbAns").value,
         $("tbExp").value.trim(),
-        $("tbActive").value
+        $("tbActive").value,
+        $("tbVideo").value.trim()
       ];
     }
 
-    function csvEscape(v) {
-      const s = String(v ?? "").replace(/\r?\n/g, " ");
-      if (/[",]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
-      return s;
+    function updateResPreview() {
+      const link = $("rbLink").value.trim();
+      const type = $("rbType").value;
+      const box = $("rbPreview");
+      if (!link) {
+        box.textContent = "Paste a Google Drive or YouTube link above to verify detection...";
+        return;
+      }
+      if (!isSafeHttpUrl(link)) {
+        box.innerHTML = `<span style="color:var(--crimson); font-weight:700;">Please start link with https://</span>`;
+        return;
+      }
+      const yt = extractYouTubeId(link);
+      const gd = extractDriveFileId(link);
+      if (type === "Video" && yt) {
+        box.innerHTML = `<span style="color:var(--green); font-weight:700;">&#10003; YouTube Video detected</span> — inline player &amp; thumbnail will work automatically!`;
+      } else if (type !== "Video" && gd) {
+        box.innerHTML = `<span style="color:var(--green); font-weight:700;">&#10003; Google Drive file detected</span> — Preview PDF &amp; Download buttons will work automatically! (Remember: Viewer access ON)`;
+      } else {
+        box.innerHTML = `<span style="color:var(--amber); font-weight:700;">Valid link detected</span> — it will open directly in a new tab.`;
+      }
+    }
+
+    function getRBuilderFields() {
+      return [
+        $("rbId").value.trim() || `R-${Math.floor(100 + Math.random()*899)}`,
+        $("rbClass").value,
+        $("rbChapter").value.trim() || "General",
+        $("rbType").value,
+        $("rbTitle").value.trim(),
+        $("rbLink").value.trim(),
+        $("rbActive").value
+      ];
     }
 
     // =========================================================================
@@ -1965,28 +2618,45 @@
     document.addEventListener("DOMContentLoaded", () => {
       const savedName = localStorage.getItem(STORAGE_KEYS.studentName);
       if (savedName) $("studentName").value = savedName;
+      const savedQUrl = localStorage.getItem(STORAGE_KEYS.customQUrl);
+      if (savedQUrl) $("customCsvUrl").value = savedQUrl;
+      const savedRUrl = localStorage.getItem(STORAGE_KEYS.customRUrl);
+      if (savedRUrl) $("customResCsvUrl").value = savedRUrl;
 
-      const savedUrl = localStorage.getItem(STORAGE_KEYS.customUrl);
-      if (savedUrl) $("customCsvUrl").value = savedUrl;
+      $("brandHome").onclick = () => switchSection("tests");
+
+      document.querySelectorAll(".nav-btn, .bnav-btn[data-section]").forEach(btn => {
+        btn.onclick = () => switchSection(btn.dataset.section);
+      });
+      document.querySelectorAll("[data-go-section]").forEach(btn => {
+        btn.onclick = () => switchSection(btn.dataset.goSection);
+      });
 
       document.querySelectorAll(".class-tab").forEach(btn => {
         btn.onclick = () => {
           state.selectedClass = btn.dataset.cls;
           state.selectedTopic = "ALL";
-          renderHome();
+          state.notesChapter = "ALL";
+          state.videosChapter = "ALL";
+          if (state.activeSection === "tests") renderHome();
+          else if (state.activeSection === "notes") renderNotes();
+          else if (state.activeSection === "videos") renderVideos();
         };
       });
 
+      document.querySelectorAll("#notesTypePills .topic-pill").forEach(btn => {
+        btn.onclick = () => { state.notesType = btn.dataset.ntype; renderNotes(); };
+      });
+      $("notesSearch").addEventListener("input", e => { state.notesSearch = e.target.value; renderNotes(); });
+      $("videosSearch").addEventListener("input", e => { state.videosSearch = e.target.value; renderVideos(); });
+
       document.querySelectorAll(".mode-card").forEach(card => {
-        card.onclick = () => {
-          state.mode = card.dataset.mode;
-          renderHome();
-        };
+        card.onclick = () => { state.mode = card.dataset.mode; renderHome(); };
       });
 
       $("btnStartTest").onclick = startTest;
-      $("btnRefreshTop").onclick = () => syncFromSheet(true);
-      $("btnTeacherSync").onclick = () => syncFromSheet(true);
+      $("btnRefreshTop").onclick = () => syncAllFromSheet(true);
+      $("btnTeacherSync").onclick = () => syncAllFromSheet(true);
 
       $("historyHeader").onclick = () => {
         const hidden = $("historyBody").classList.toggle("hidden");
@@ -1999,30 +2669,15 @@
       };
 
       $("btnTogglePalette").onclick = () => $("paletteCard").classList.toggle("hidden");
-      $("btnPrev").onclick = () => {
-        if (state.currentIdx > 0) { state.currentIdx--; renderQuestion(); }
-      };
+      $("btnPrev").onclick = () => { if (state.currentIdx > 0) { state.currentIdx--; renderQuestion(); } };
       $("btnNext").onclick = () => {
-        if (state.currentIdx < state.quizQuestions.length - 1) {
-          state.currentIdx++;
-          renderQuestion();
-        } else {
-          openSubmitModal();
-        }
+        if (state.currentIdx < state.quizQuestions.length - 1) { state.currentIdx++; renderQuestion(); }
+        else openSubmitModal();
       };
-      $("btnClear").onclick = () => {
-        delete state.answers[state.currentIdx];
-        renderQuestion();
-      };
-      $("btnMark").onclick = () => {
-        state.marked[state.currentIdx] = !state.marked[state.currentIdx];
-        renderQuestion();
-      };
+      $("btnClear").onclick = () => { delete state.answers[state.currentIdx]; renderQuestion(); };
+      $("btnMark").onclick = () => { state.marked[state.currentIdx] = !state.marked[state.currentIdx]; renderQuestion(); };
       $("btnCheckAns").onclick = () => {
-        if (state.answers[state.currentIdx] === undefined) {
-          showToast("Please select an option first.");
-          return;
-        }
+        if (state.answers[state.currentIdx] === undefined) { showToast("Please select an option first."); return; }
         state.checked[state.currentIdx] = true;
         renderQuestion();
       };
@@ -2035,13 +2690,10 @@
         if (confirm("Exit this test? Your current progress will not be saved.")) {
           clearInterval(state.timerInterval);
           state.quizActive = false;
-          $("quizScreen").classList.add("hidden");
-          $("homeScreen").classList.remove("hidden");
-          renderHome();
+          switchSection("tests");
         }
       };
 
-      // Tab switch monitoring in Board Exam Mode
       document.addEventListener("visibilitychange", () => {
         if (document.hidden && state.quizActive && state.mode === "exam") {
           state.tabSwitches += 1;
@@ -2051,7 +2703,6 @@
         }
       });
 
-      // Results actions
       $("btnCopyWA").onclick = () => {
         const r = state.lastResult;
         if (!r) return;
@@ -2063,82 +2714,94 @@
           `Score: *${r.score} / ${r.maxScore}* (Accuracy: ${r.acc}%)\n` +
           `Correct: ${r.correct} | Wrong: ${r.wrong} | Skipped: ${r.skip}\n` +
           `Time: ${formatDuration(r.elapsed)} | Tab Switches: ${r.tabSwitches}\n` +
-          `Practice Free: ${PORTAL_URL}`;
+          `Tests, Notes & Videos: ${PORTAL_URL}`;
         copyText(msg, "WhatsApp score summary copied!");
       };
       $("btnPrintPDF").onclick = () => window.print();
       $("btnRetake").onclick = startTest;
-      $("btnBackHome").onclick = () => {
-        $("resultScreen").classList.add("hidden");
-        $("homeScreen").classList.remove("hidden");
-        renderHome();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
+      $("btnBackHome").onclick = () => switchSection("tests");
       $("btnFilterAll").onclick = () => { state.reviewFilter = "all"; renderReviewList(); };
       $("btnFilterWrong").onclick = () => { state.reviewFilter = "wrong"; renderReviewList(); };
 
-      // Teacher modal
-      $("btnOpenTeacher").onclick = () => {
-        updateTeacherStatusBox();
-        $("teacherModal").classList.remove("hidden");
-      };
+      $("btnCloseMediaModal").onclick = closeMediaModal;
+      $("mediaModal").onclick = e => { if (e.target === $("mediaModal")) closeMediaModal(); };
+
+      $("btnOpenTeacher").onclick = () => openTeacherModal("qbuilder");
+      $("btnBottomTeacher").onclick = () => openTeacherModal("qbuilder");
       $("btnCloseTeacher").onclick = () => $("teacherModal").classList.add("hidden");
-      $("teacherModal").onclick = e => {
-        if (e.target === $("teacherModal")) $("teacherModal").classList.add("hidden");
-      };
+      $("teacherModal").onclick = e => { if (e.target === $("teacherModal")) $("teacherModal").classList.add("hidden"); };
+      document.querySelectorAll(".modal-tab").forEach(btn => {
+        btn.onclick = () => openTeacherModal(btn.dataset.mtab);
+      });
 
       $("btnSaveCsvUrl").onclick = () => {
-        const val = $("customCsvUrl").value.trim();
-        if (val && !/^https?:\/\//i.test(val)) {
-          showToast("Please enter a valid https:// CSV link.");
+        const qv = $("customCsvUrl").value.trim();
+        const rv = $("customResCsvUrl").value.trim();
+        if ((qv && !isSafeHttpUrl(qv)) || (rv && !isSafeHttpUrl(rv))) {
+          showToast("Please enter valid https:// CSV links.");
           return;
         }
-        if (val) localStorage.setItem(STORAGE_KEYS.customUrl, val);
-        else localStorage.removeItem(STORAGE_KEYS.customUrl);
-        syncFromSheet(true);
+        if (qv) localStorage.setItem(STORAGE_KEYS.customQUrl, qv); else localStorage.removeItem(STORAGE_KEYS.customQUrl);
+        if (rv) localStorage.setItem(STORAGE_KEYS.customRUrl, rv); else localStorage.removeItem(STORAGE_KEYS.customRUrl);
+        syncAllFromSheet(true);
       };
       $("btnResetCsvUrl").onclick = () => {
-        localStorage.removeItem(STORAGE_KEYS.customUrl);
+        localStorage.removeItem(STORAGE_KEYS.customQUrl);
+        localStorage.removeItem(STORAGE_KEYS.customRUrl);
         $("customCsvUrl").value = "";
-        syncFromSheet(true);
+        $("customResCsvUrl").value = "";
+        syncAllFromSheet(true);
       };
       $("btnExportJSON").onclick = () => {
-        const blob = new Blob([JSON.stringify(state.allQuestions, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify({ questions: state.allQuestions, resources: state.allResources }, null, 2)], { type: "application/json" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "maths-questions-backup.json";
+        a.download = "learnwithaakashverma-backup.json";
         a.click();
         URL.revokeObjectURL(a.href);
-        showToast("JSON backup downloaded!");
+        showToast("Backup JSON downloaded!");
       };
 
-      ["tbQ", "tbA", "tbB", "tbC", "tbD", "tbExp"].forEach(id => {
+      ["tbQ", "tbA", "tbB", "tbC", "tbD", "tbExp", "tbVideo"].forEach(id => {
         $(id).addEventListener("input", updateBuilderPreview);
       });
       $("btnCopyTSV").onclick = () => {
-        const fields = getBuilderFields().map(v => String(v).replace(/[\t\r\n]+/g, " "));
-        if (!fields[3] || !fields[4] || !fields[5]) {
-          showToast("Enter Question and at least Options A & B first.");
-          return;
-        }
-        copyText(fields.join("\t"), "Row copied! Paste into Column A of the next empty row in Google Sheets.");
+        const fields = getQBuilderFields().map(v => String(v).replace(/[\t\r\n]+/g, " "));
+        if (!fields[3] || !fields[4] || !fields[5]) { showToast("Enter Question and at least Options A & B first."); return; }
+        copyText(fields.join("\t"), "Row copied! Paste into Column A of the Questions tab.");
       };
       $("btnCopyCSV").onclick = () => {
-        const fields = getBuilderFields().map(csvEscape);
-        if (!fields[3]) {
-          showToast("Enter a question first.");
-          return;
-        }
-        copyText(fields.join(","), "CSV row copied!");
+        const fields = getQBuilderFields().map(csvEscape);
+        if (!fields[3]) { showToast("Enter a question first."); return; }
+        copyText(fields.join(","), "Question CSV row copied!");
       };
       $("btnClearBuilder").onclick = () => {
-        ["tbId", "tbTopic", "tbQ", "tbA", "tbB", "tbC", "tbD", "tbExp"].forEach(id => $(id).value = "");
+        ["tbId", "tbTopic", "tbQ", "tbA", "tbB", "tbC", "tbD", "tbExp", "tbVideo"].forEach(id => $(id).value = "");
         updateBuilderPreview();
       };
 
-      // Initial render + live Google Sheet fetch
-      renderHome();
-      syncFromSheet(false);
+      ["rbLink", "rbType"].forEach(id => $(id).addEventListener("input", updateResPreview));
+      $("btnCopyResTSV").onclick = () => {
+        const fields = getRBuilderFields().map(v => String(v).replace(/[\t\r\n]+/g, " "));
+        if (!fields[4] || !isSafeHttpUrl(fields[5])) { showToast("Enter Title and a valid https:// Link first."); return; }
+        copyText(fields.join("\t"), "Resource row copied! Paste into Column A of the Resources tab.");
+      };
+      $("btnCopyResCSV").onclick = () => {
+        const fields = getRBuilderFields().map(csvEscape);
+        if (!fields[4] || !isSafeHttpUrl(fields[5])) { showToast("Enter Title and a valid https:// Link first."); return; }
+        copyText(fields.join(","), "Resource CSV row copied!");
+      };
+      $("btnClearResBuilder").onclick = () => {
+        ["rbId", "rbChapter", "rbTitle", "rbLink"].forEach(id => $(id).value = "");
+        updateResPreview();
+      };
+
+      const h = location.hash.replace("#", "").toLowerCase();
+      if (h === "notes" || h === "videos") state.activeSection = h;
+
+      updateNavCounts();
+      switchSection(state.activeSection);
+      syncAllFromSheet(false);
     });
   </script>
 </body>
